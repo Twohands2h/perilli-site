@@ -41,7 +41,7 @@ export default function LanguageSuggestion() {
   };
 
   // Pagine di revisione clienti: solo IT, nessun suggerimento lingua.
-  if (!show || /^\/(it\/)?review\//.test(pathname)) return null;
+  if (!show || /^\/(it\/)?review\//.test(pathname) || /^\/(it\/)?asp(\/|$)/.test(pathname)) return null;
 
   const altHref = getAltLocaleHref(pathname, locale);
   const isIt = locale === 'it';

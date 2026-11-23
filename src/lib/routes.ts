@@ -108,6 +108,8 @@ export function getAltLocaleHref(pathname: string, currentLocale: string): strin
     const cleanPath = pathname.replace(/^\/it(\/|$)/, '/$1').replace(/^\/\//, '/') || '/';
     // Pagine di revisione clienti: esistono solo in italiano → EN porta alla home inglese.
     if (cleanPath.startsWith('/review/')) return '/en';
+    // Case study in anteprima riservata (/asp): solo italiano → EN porta alla home inglese.
+    if (cleanPath === '/asp' || cleanPath.startsWith('/asp/')) return '/en';
     return toEnPath(cleanPath);
   } else {
     // EN → IT: strip /en, convert EN slugs to IT slugs

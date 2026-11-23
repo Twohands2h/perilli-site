@@ -30,6 +30,15 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'same-origin' },
         ],
       },
+      // Case study in anteprima riservata (film non ancora pubblico): fuori dagli indici.
+      {
+        source: '/asp',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
+      },
+      {
+        source: '/images/portfolio/art-site-park/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, noimageindex' }],
+      },
     ];
   },
   async redirects() {
