@@ -7,6 +7,8 @@ import { trackEvent } from '@/components/AnalyticsScripts'
 import { WATCH_EVENT } from './WatchButton'
 
 type Props = {
+  /** Collega il modal ai WatchButton con lo stesso `target`. Default 'film'. */
+  id?: string
   film: string
   title: string
   src: string
@@ -16,23 +18,26 @@ type Props = {
   versionNote?: string
   videoLabel: string
   closeLabel: string
+  /** Rapporto d'aspetto del video. Default 2.39 (scope). */
+  aspect?: number
 }
 
 // Film completo a schermo intero, aperto da WatchButton.
 // MP4 su Vercel Blob nel player nativo: niente ricompressione di terzi.
 // Finché non si clicca il video non esiste nella pagina, quindi non scarica nulla.
-export default function WatchModal({ film, title, src, poster, label, versionNote, videoLabel, closeLabel }: Props) {
+export default function WatchModal({ id = 'film', film, title, src, poster, label, versionNote, videoLabel, closeLabel, aspect = 2.39 }: Props) {
   const [open, setOpen] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const onWatch = () => {
+    const onWatch = (e: Event) => {
+      if (((e as CustomEvent<string>).detail ?? 'film') !== id) return
       setOpen(true)
       trackEvent('film_full_play', { film })
     }
     window.addEventListener(WATCH_EVENT, onWatch)
     return () => window.removeEventListener(WATCH_EVENT, onWatch)
-  }, [film])
+  }, [film, id])
 
   useEffect(() => {
     if (!open) return
@@ -67,9 +72,9 @@ export default function WatchModal({ film, title, src, poster, label, versionNot
         </button>
       </div>
 
-      {/* player 2.39:1, il più grande possibile dentro lo schermo */}
+      {/* player nel suo formato, il più grande possibile dentro lo schermo */}
       <div className="flex flex-1 items-center justify-center px-2 pb-6 md:px-8 md:pb-10">
-        <div className="relative aspect-[2.39/1] w-full max-w-[calc((100svh-8rem)*2.39)] bg-black">
+        <div className="relative w-full bg-black" style={{ aspectRatio: String(aspect), maxWidth: `calc((100svh - 8rem) * ${aspect})` }}>
           <video
             className="absolute inset-0 h-full w-full bg-black object-contain"
             src={src}

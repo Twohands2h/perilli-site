@@ -90,10 +90,12 @@ function Divider({
   pos,
   onKeyDown,
   label,
+  valueText = 'girato',
 }: {
   pos: number
   onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => void
   label: string
+  valueText?: string
 }) {
   return (
     <div
@@ -107,7 +109,7 @@ function Divider({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(pos)}
-        aria-valuetext={`${Math.round(pos)}% girato`}
+        aria-valuetext={`${Math.round(pos)}% ${valueText}`}
         onKeyDown={onKeyDown}
         className="pointer-events-auto absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-white/70 bg-black/50 text-white backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
@@ -136,6 +138,13 @@ function Labels({ before, after, pos }: { before: string; after: string; pos: nu
 
 const clip = (pos: number) => `inset(0 ${100 - pos}% 0 0)`
 
+/** Testi dei controlli. Default 'it' (pagina /asp); 'en' per il mini-sito Selected Work. */
+export type CompareLang = 'it' | 'en'
+const T = {
+  it: { compare: 'Confronto', shot: 'girato', start: 'Avvia il confronto', pause: 'Pausa', play: 'Play', position: 'Posizione nel film', unmute: 'Attiva audio', mute: 'Disattiva audio', line: 'Posizione della linea', original: 'riprese originali' },
+  en: { compare: 'Compare', shot: 'shot', start: 'Play the comparison', pause: 'Pause', play: 'Play', position: 'Position in the film', unmute: 'Unmute', mute: 'Mute', line: 'Divider position', original: 'original footage' },
+} as const
+
 /* ───────── Still ───────── */
 
 export function BeforeAfterImage({
@@ -145,6 +154,7 @@ export function BeforeAfterImage({
   labelBefore,
   labelAfter,
   trackId,
+  lang = 'it',
 }: {
   before: string
   after: string
@@ -152,7 +162,9 @@ export function BeforeAfterImage({
   labelBefore: string
   labelAfter: string
   trackId: string
+  lang?: CompareLang
 }) {
+  const t = T[lang]
   const onFirstMove = useCallback(() => trackEvent('asp_frame_compare', { frame: trackId }), [trackId])
   const { pos, containerProps, onKeyDown } = useWipe(onFirstMove)
 
@@ -166,7 +178,7 @@ export function BeforeAfterImage({
         <Image src={before} alt={`${alt} — ${labelBefore}`} fill sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" draggable={false} />
       </div>
       <Labels before={labelBefore} after={labelAfter} pos={pos} />
-      <Divider pos={pos} onKeyDown={onKeyDown} label={`Confronto ${labelBefore} / ${labelAfter}`} />
+      <Divider pos={pos} onKeyDown={onKeyDown} label={`${t.compare} ${labelBefore} / ${labelAfter}`} valueText={t.shot} />
     </div>
   )
 }
@@ -188,6 +200,7 @@ export function BeforeAfterVideo({
   labelBefore,
   labelAfter,
   jumps = [],
+  lang = 'it',
 }: {
   before: string
   after: string
@@ -196,7 +209,9 @@ export function BeforeAfterVideo({
   labelBefore: string
   labelAfter: string
   jumps?: Jump[]
+  lang?: CompareLang
 }) {
+  const t = T[lang]
   // Il film (con l'audio) comanda, il girato lo segue.
   const masterRef = useRef<HTMLVideoElement>(null)
   const slaveRef = useRef<HTMLVideoElement>(null)
@@ -366,31 +381,31 @@ export function BeforeAfterVideo({
             preload="metadata"
             playsInline
             muted
-            aria-label={`${labelBefore} — riprese originali`}
+            aria-label={`${labelBefore} — ${t.original}`}
           />
         </div>
         <Labels before={labelBefore} after={labelAfter} pos={pos} />
-        <Divider pos={pos} onKeyDown={onKeyDown} label={`Confronto ${labelBefore} / ${labelAfter}`} />
+        <Divider pos={pos} onKeyDown={onKeyDown} label={`${t.compare} ${labelBefore} / ${labelAfter}`} valueText={t.shot} />
 
         {!playing && !started ? (
           <button
             type="button"
             data-no-wipe
             onClick={toggle}
-            aria-label="Avvia il confronto"
+            aria-label={t.start}
             className="absolute bottom-4 left-4 z-30 inline-flex items-center gap-2.5 rounded-sm bg-black/60 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors hover:bg-accent hover:text-background md:bottom-6 md:left-6"
           >
             <Play size={14} fill="currentColor" />
-            Avvia il confronto
+            {t.start}
           </button>
         ) : null}
       </div>
 
       {/* Controlli */}
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-border pb-3">
-        <button type="button" onClick={toggle} className={ctrl} aria-label={playing ? 'Pausa' : 'Play'}>
+        <button type="button" onClick={toggle} className={ctrl} aria-label={playing ? t.pause : t.play}>
           {playing ? <Pause size={14} /> : <Play size={14} />}
-          {playing ? 'Pausa' : 'Play'}
+          {playing ? t.pause : t.play}
         </button>
         <input
           type="range"
@@ -399,17 +414,17 @@ export function BeforeAfterVideo({
           step={1 / 24}
           value={time}
           onChange={(e) => seek(Number(e.target.value))}
-          aria-label="Posizione nel film"
+          aria-label={t.position}
           className="h-1 min-w-[120px] flex-1 cursor-pointer appearance-none rounded-full bg-border accent-accent"
           style={{ background: `linear-gradient(to right, #F5AA44 ${progress}%, #2A2A2A ${progress}%)` }}
         />
         <span className="font-mono text-xs tabular-nums text-text-muted">
           {fmt(time)} / {fmt(duration || 187)}
         </span>
-        <button type="button" onClick={toggleMute} className={ctrl} aria-label={muted ? 'Attiva audio' : 'Disattiva audio'}>
+        <button type="button" onClick={toggleMute} className={ctrl} aria-label={muted ? t.unmute : t.mute}>
           {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
         </button>
-        <span className="flex gap-1" role="group" aria-label="Posizione della linea">
+        <span className="flex gap-1" role="group" aria-label={t.line}>
           {[
             { p: 100, l: labelBefore },
             { p: 50, l: '½' },
