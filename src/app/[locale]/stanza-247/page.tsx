@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { unstable_setRequestLocale } from 'next-intl/server'
-import { Download, Mail } from 'lucide-react'
+import { Download, Mail, Play } from 'lucide-react'
 
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import TrackedLink from '@/components/TrackedLink'
 import FilmTrailer from '@/components/film/FilmTrailer'
+import WatchButton from '@/components/film/WatchButton'
+import WatchModal from '@/components/film/WatchModal'
 import StillsGallery from '@/components/film/StillsGallery'
 import { filmSerif } from '@/components/film/fonts'
 import { getStanza247Copy, stanza247Media as media, stanza247Selections as selections } from '@/data/stanza247'
@@ -211,6 +213,17 @@ export default function Stanza247Page({ params: { locale } }: Props) {
               duration={media.trailer.duration}
               film={FILM}
             />
+            {/* Film completo: si apre a schermo intero (WatchModal), nessun secondo player nella pagina */}
+            <div id="film" className="mt-8 flex justify-center scroll-mt-24 md:mt-10">
+              <WatchButton
+                className="inline-flex min-h-[48px] items-center gap-3 border border-[#efe3cf]/35 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#efe3cf] transition-colors duration-300 hover:border-accent hover:text-accent"
+                ariaLabel={`${t.film.play} (${media.film.duration})`}
+              >
+                <Play size={12} fill="currentColor" strokeWidth={0} />
+                {t.film.play}
+                <span className="font-mono text-[10px] tracking-normal text-[#efe3cf]/55">{media.film.duration}</span>
+              </WatchButton>
+            </div>
           </AnimateOnScroll>
         </div>
       </section>
@@ -442,6 +455,17 @@ export default function Stanza247Page({ params: { locale } }: Props) {
           </div>
         </div>
       </section>
+
+      <WatchModal
+        film={FILM}
+        title="Stanza 247"
+        src={media.film.src}
+        poster={media.film.poster}
+        label={t.film.label}
+        versionNote={t.film.versionNote}
+        videoLabel={t.film.videoLabel}
+        closeLabel={t.stills.close}
+      />
     </div>
   )
 }

@@ -19,6 +19,13 @@ export const stanza247Media = {
     duration: '0:41',
     uploadDate: '2026-11-18', // serve ai dati strutturati del video
   },
+  /** Film completo (solo versione italiana) su Vercel Blob. Pubblico, su scelta di Piero (24/11/2026).
+   *  H.264 2048×858 · 24 fps · ~5 Mbps · faststart, ricodificato da Stanza247_film_ita.mp4. */
+  film: {
+    src: `${MEDIA_BASE}/stanza-247-film-ita.mp4`,
+    poster: `${IMG}/stanza-247-still-05.webp`,
+    duration: '7\'39"',
+  },
   /** Durata in formato ISO 8601 per i dati strutturati (in scheda tecnica: 7'39"). */
   runtime: { iso: 'PT7M39S' },
   hero: `${IMG}/stanza-247-still-00.webp`,
@@ -57,6 +64,7 @@ export type Stanza247Copy = {
     trailerCta: string
     festivalCta: string
   }
+  film: { label: string; play: string; versionNote: string; videoLabel: string }
   trailer: { label: string; play: string; comingSoon: string; videoLabel: string }
   logline: string
   synopsis: { label: string; paragraphs: string[] }
@@ -95,6 +103,12 @@ const it: Stanza247Copy = {
     creditLabel: 'Scritto e diretto da',
     trailerCta: 'Guarda il trailer',
     festivalCta: 'Festival e stampa',
+  },
+  film: {
+    label: 'Il film',
+    play: 'Guarda il film',
+    versionNote: '',
+    videoLabel: 'Stanza 247 — film completo',
   },
   trailer: {
     label: 'Trailer',
@@ -191,7 +205,7 @@ const it: Stanza247Copy = {
   press: {
     label: 'Festival e stampa',
     title: 'Per festival, programmatori e stampa',
-    body: 'Il film completo è disponibile in visione privata, su richiesta. Per screener, materiali stampa o informazioni sulla lavorazione, scrivimi.',
+    body: 'Per uno screener in alta qualità, materiali stampa o informazioni sulla lavorazione, scrivimi.',
     screenerCta: 'Richiedi lo screener',
     screenerSubject: 'Stanza 247 — richiesta screener',
     screenerBody: 'Buongiorno,\n\nvorrei visionare Stanza 247.\n\nFestival / testata:\nNome e ruolo:\n\nGrazie.',
@@ -213,6 +227,12 @@ const en: Stanza247Copy = {
     creditLabel: 'Written and directed by',
     trailerCta: 'Watch the trailer',
     festivalCta: 'Festivals & press',
+  },
+  film: {
+    label: 'The film',
+    play: 'Watch the film',
+    versionNote: 'Italian version',
+    videoLabel: 'Stanza 247 — full film',
   },
   trailer: {
     label: 'Trailer',
@@ -309,7 +329,7 @@ const en: Stanza247Copy = {
   press: {
     label: 'Festivals & press',
     title: 'For festivals, programmers and press',
-    body: 'The full film is available for private viewing on request. For a screener, press materials or anything about how it was made, get in touch.',
+    body: 'For a high-quality screener, press materials or anything about how it was made, get in touch.',
     screenerCta: 'Request a screener',
     screenerSubject: 'Stanza 247 — screener request',
     screenerBody: 'Hello,\n\nI would like to view Stanza 247.\n\nFestival / outlet:\nName and role:\n\nThank you.',
