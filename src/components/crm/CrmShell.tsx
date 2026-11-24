@@ -1146,6 +1146,10 @@ export default function CrmShell({ initialClients, initialView }: Props) {
                 {item.label}
               </div>
             ))}
+            <a href="/crm/link"
+              style={{ display: 'block', padding: '8px 10px', borderRadius: '7px', fontSize: '13px', fontWeight: 500, color: C.off, textDecoration: 'none' }}>
+              Link riservati 🔗
+            </a>
           </div>
 
           <div style={{ flex: 1 }} />
@@ -1253,6 +1257,11 @@ export default function CrmShell({ initialClients, initialView }: Props) {
             </button>
           )
         })}
+        <a href="/crm/link"
+          style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', padding: '4px 0', color: C.muted, textDecoration: 'none' }}>
+          <span style={{ fontSize: '20px', lineHeight: 1 }}>🔗</span>
+          <span style={{ fontSize: '10px' }}>Link</span>
+        </a>
         <button onClick={() => setModal('newClient')}
           style={{ flex: 1, background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', padding: '4px 0', color: C.orange, fontFamily: 'inherit' }}>
           <span style={{ fontSize: '22px', lineHeight: 1, fontWeight: 700 }}>＋</span>

@@ -22,7 +22,9 @@ export default function CrmLogin() {
 
     if (res.ok) {
       // Hard redirect — garantisce che il cookie sia scritto prima di caricare la pagina
-      window.location.href = '/crm/dashboard'
+      // Torna alla pagina CRM da cui si arrivava (es. /crm/link), altrimenti alla dashboard
+      const next = new URLSearchParams(window.location.search).get('next')
+      window.location.href = next && next.startsWith('/crm/') ? next : '/crm/dashboard'
     } else {
       setError('Password errata. Riprova.')
       setPassword('')
