@@ -102,7 +102,7 @@ export const reviews: Review[] = [
 
     intro: [
       'Questa è la sesta stesura, costruita sulle tue osservazioni alla quinta. Il film scende a 2:59.',
-      'Sotto il player trovi le modifiche una per una, ciascuna con il punto del film in cui vederla. All’uscita dal mondo degli uccelli c’è anche un piccolo dettaglio nuovo: lo lascio scoprire a te.',
+      'Sotto il player trovi le modifiche una per una, ciascuna con il punto del film in cui vederla.',
     ],
 
 
@@ -120,13 +120,18 @@ export const reviews: Review[] = [
         time: 104, // 01:44:00
       },
       {
+        title: 'L’involucro',
+        note: 'Al posto di un ritorno ai murales: all’uscita dal mondo degli uccelli i mattoncini della facciata si animano e compongono un messaggio in alfabeto morse. Anche l’involucro viene trattato come i piani interni, senza interrompere la salita dal mare al cielo.',
+        time: 133, // 02:13:00 — i mattoncini si animano
+      },
+      {
         title: 'Finale dal drone',
         note: 'Tagliato il doppio giro: il movimento si chiude in un solo passaggio.',
         time: 145.5, // 02:25:12
       },
       {
         title: 'I quattro animali',
-        note: 'Più grandi e illuminati con la luce del tramonto, leggibili anche in campo lungo.',
+        note: 'Più grandi e illuminati con la luce del tramonto, leggibili anche in campo lungo: sono loro il legame tra l’esterno e i mondi attraversati.',
         time: 150.6, // 02:30:14
       },
       {
