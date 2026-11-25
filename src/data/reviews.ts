@@ -70,7 +70,7 @@ export type Review = {
 }
 
 // Stesso file per streaming e download: ?download=1 forza il salvataggio.
-const ASP_V5 = `${MEDIA_BASE}/ArtSitePark_v05.mp4`
+const ASP_V6 = `${MEDIA_BASE}/ArtSitePark_v06.mp4`
 const AR_V6 = `${MEDIA_BASE}/AR_Leggende_spot15_v6.mp4`
 
 export const reviews: Review[] = [
@@ -83,37 +83,57 @@ export const reviews: Review[] = [
 
     versions: [
       {
-        id: 'v5',
-        name: 'Quinta stesura',
-        date: '2026-11-16',
-        duration: '3:07',
-        stream: ASP_V5,
-        poster: '/images/review/art-site-park/art-site-park-v5-poster.webp',
+        id: 'v6',
+        name: 'Sesta stesura',
+        date: '2026-11-25',
+        duration: '2:59',
+        stream: ASP_V6,
+        poster: '/images/review/art-site-park/art-site-park-v6-poster.webp',
         downloads: [
           {
             label: 'Video HD',
             spec: 'MP4 H.264 · 1920×1080 · 24 fps · stereo',
-            size: '256 MB',
-            url: `${ASP_V5}?download=1`,
+            size: '243 MB',
+            url: `${ASP_V6}?download=1`,
           },
         ],
       },
     ],
 
     intro: [
-      'Questa è la quinta stesura del film, ormai vicina alla versione definitiva. Rispetto alla precedente il film è più asciutto e il finale è completo: nella ripresa dal drone su Le Fornaci compaiono i quattro animali che accompagnano il viaggio.',
-      'In questa fase ci interessa lo sguardo sul film nel suo insieme: se il ritmo regge fino in fondo, se i murales restano protagonisti, se il finale chiude il viaggio.',
+      'Questa è la sesta stesura, costruita sulle tue osservazioni alla quinta. Il film scende a 2:59.',
+      'Sotto il player trovi le modifiche una per una, ciascuna con il punto del film in cui vederla. All’uscita dal mondo degli uccelli c’è anche un piccolo dettaglio nuovo: lo lascio scoprire a te.',
     ],
 
 
-    // ⚠️ compila `time` (in secondi) per rendere i capitoli cliccabili
+    // Le osservazioni di Carlo sulla v5, una per voce. Il timecode porta al punto in cui si vede la modifica.
+    chaptersTitle: 'Cosa è cambiato dalla v5',
     chapters: [
-      { title: 'Mare', note: 'Il cemento comincia a respirare', time: null },
-      { title: 'Attraversamento', note: 'Non guardiamo il murale, ci siamo dentro', time: null },
-      { title: 'Bosco', note: 'La volpe resta pittura, il bosco prende vita', time: null },
-      { title: 'Alberi', note: 'La salita diventa verticale', time: null },
-      { title: 'Cielo', note: 'Il film finalmente respira', time: null },
-      { title: 'Involucro', note: 'Il mondo custodito dentro Le Fornaci', time: null },
+      {
+        title: 'Apertura',
+        note: 'Cartello su bianco più breve, ingresso nel parcheggio più corto: l’acqua arriva prima.',
+        time: 12.8, // 00:12:19 — entrano le caustiche
+      },
+      {
+        title: 'Cielo',
+        note: 'Inquadrature più lunghe e raccordi più morbidi: la sezione degli uccelli ha più respiro.',
+        time: 104, // 01:44:00
+      },
+      {
+        title: 'Finale dal drone',
+        note: 'Tagliato il doppio giro: il movimento si chiude in un solo passaggio.',
+        time: 145.5, // 02:25:12
+      },
+      {
+        title: 'I quattro animali',
+        note: 'Più grandi e illuminati con la luce del tramonto, leggibili anche in campo lungo.',
+        time: 150.6, // 02:30:14
+      },
+      {
+        title: 'Titoli di coda',
+        note: 'Più stretti, senza pause tra il titolo e «Il mondo dentro».',
+        time: 163.7, // 02:43:17
+      },
     ],
 
     confidentiality:
