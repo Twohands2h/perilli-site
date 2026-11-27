@@ -77,15 +77,15 @@ export default function ServicesSection() {
             className="font-bold text-text-primary tracking-[0.05em] mb-4"
             style={{ fontSize: 'clamp(1.25rem, 3.5vw, 2.25rem)' }}
           >
-            VFX <span className="text-accent">\</span> {isIt ? 'MOTION GRAPHIC' : 'MOTION GRAPHICS'} <span className="text-accent">\</span> {isIt ? 'ANIMAZIONE' : 'ANIMATION'}
+            VFX <span className="text-accent">\</span> AI VIDEO <span className="text-accent">\</span> {isIt ? 'MOTION GRAPHIC' : 'MOTION GRAPHICS'} <span className="text-accent">\</span> {isIt ? 'ANIMAZIONE' : 'ANIMATION'}
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
             <strong className="text-text-primary">
-              {isIt ? 'Post-produzione video' : 'Video post-production'}
+              {isIt ? 'Post-produzione video e AI video' : 'Video post-production and AI video'}
             </strong>
             {isIt
-              ? ' per aziende, agenzie creative, case di produzione e professionisti. Ogni progetto è sviluppato con attenzione al dettaglio, creatività e precisione tecnica.'
-              : ' for companies, creative agencies, production houses and professionals. Every project is developed with attention to detail, creativity and technical precision.'}
+              ? ' per aziende, agenzie creative, case di produzione e professionisti. Girato e immagini generate con l\'AI nella stessa pipeline, con attenzione al dettaglio e precisione tecnica.'
+              : ' for companies, creative agencies, production houses and professionals. Live action and AI-generated imagery in one pipeline, with attention to detail and technical precision.'}
           </p>
         </AnimateOnScroll>
       </div>
