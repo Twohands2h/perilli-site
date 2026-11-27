@@ -8,8 +8,8 @@ import SafeImage from '@/components/SafeImage';
 import VideoThumbnail from '@/components/VideoThumbnail';
 import { projects } from '@/data/projects';
 
-// 4 strategic picks: brand name, 3D product, VFX cinema, AI
-const FEATURED_SLUGS = ['guerciotti-60-anni', 'ipotesi-metaverso', 'along-came-ruby', 'roche-jingle-ai'];
+// 4 progetti in home, in quest'ordine (decisione di Piero, 27/11/2026): spot nazionale, VFX cinema, 3D prodotto, motion
+const FEATURED_SLUGS = ['vecchio-amaro-del-capo', 'along-came-ruby', 'guerciotti-60-anni', 'ipotesi-metaverso'];
 
 export default function PortfolioSection() {
     const locale = useLocale();
@@ -82,7 +82,7 @@ export default function PortfolioSection() {
                                             {title}
                                         </h3>
                                         <span className="text-xs text-text-muted mt-1 block">
-                                            {project.client} — {project.year}
+                                            {isIt ? project.client : (project.clientEn ?? project.client)} — {project.year}
                                         </span>
                                     </div>
 

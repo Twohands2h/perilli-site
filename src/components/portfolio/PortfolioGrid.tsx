@@ -46,14 +46,17 @@ export default function PortfolioGrid({
   projects,
   categories,
   features = [],
+  initialVisible,
 }: {
   projects: Project[];
   categories: readonly CategoryFilter[];
   features?: PortfolioFeature[];
+  initialVisible?: number; // se impostato, in "Tutti" mostra solo i primi N finché non si clicca "Mostra tutti"
 }) {
   const locale = useLocale();
   const isIt = locale === 'it';
   const [activeFilter, setActiveFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const filtersRef = useRef<HTMLElement>(null);
 
   const handleFilter = (key: string) => {
@@ -73,7 +76,7 @@ export default function PortfolioGrid({
     alt: isIt ? project.thumbnailAlt.it : project.thumbnailAlt.en,
     label: isIt ? project.categoryLabel.it : project.categoryLabel.en,
     title: isIt ? project.titleIt : project.titleEn,
-    meta: `${project.client} — ${project.year}`,
+    meta: `${isIt ? project.client : (project.clientEn ?? project.client)} — ${project.year}`,
   }));
   for (const f of features) {
     if (activeFilter !== 'all' && f.category !== activeFilter) continue;
@@ -88,10 +91,14 @@ export default function PortfolioGrid({
     });
   }
 
+  // Le schede oltre i primi N restano nell'HTML (link scansionabili), solo nascoste.
+  const collapsed = !showAll && activeFilter === 'all' && initialVisible !== undefined && items.length > initialVisible;
+  const isHidden = (i: number) => collapsed && i >= (initialVisible as number);
+
   return (
     <article>
       {/* Hero */}
-      <section className="pt-24 pb-8 md:pt-32 md:pb-12 lg:pt-40 lg:pb-16">
+      <section className="pt-8 pb-8 md:pt-12 md:pb-12 lg:pt-16 lg:pb-16">
         <div className="section-container">
           <AnimateOnScroll>
             <h1
@@ -147,7 +154,11 @@ export default function PortfolioGrid({
         <div className="section-container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 lg:gap-8">
             {items.map((item, i) => (
-              <AnimateOnScroll key={item.key} delay={i * 80}>
+              <AnimateOnScroll
+                key={item.key}
+                delay={(initialVisible && i >= initialVisible ? i - initialVisible : i) * 80}
+                className={isHidden(i) ? 'hidden' : ''}
+              >
                 <Link
                   href={item.href}
                   className="group block relative aspect-[16/10] rounded-lg overflow-hidden bg-surface"
@@ -197,6 +208,19 @@ export default function PortfolioGrid({
               </AnimateOnScroll>
             ))}
           </div>
+
+          {collapsed && (
+            <div className="mt-10 md:mt-14 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] rounded-sm border border-border
+                           text-text-secondary hover:border-accent hover:text-accent transition-all duration-300"
+              >
+                {isIt ? `Mostra tutti i progetti (${items.length})` : `Show all projects (${items.length})`}
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </article>

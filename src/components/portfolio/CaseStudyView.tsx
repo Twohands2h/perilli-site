@@ -334,7 +334,7 @@ export default function CaseStudyView({
                     <AnimateOnScroll>
                         <div className="flex items-baseline gap-4 mb-4">
                             <span className="text-xs font-semibold uppercase tracking-wider text-accent">{catLabel}</span>
-                            <span className="text-xs text-text-muted">{project.client} — {project.year}</span>
+                            <span className="text-xs text-text-muted">{isIt ? project.client : (project.clientEn ?? project.client)} — {project.year}</span>
                         </div>
                         <h1 className="font-bold text-text-primary mb-4" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: '1.08', letterSpacing: '-0.025em' }}>
                             {title}

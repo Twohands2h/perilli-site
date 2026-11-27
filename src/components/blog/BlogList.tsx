@@ -35,7 +35,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
 
   return (
     <article>
-      <section className="pt-24 pb-8 md:pt-32 md:pb-12 lg:pt-40 lg:pb-16">
+      <section className="pt-8 pb-8 md:pt-12 md:pb-12 lg:pt-16 lg:pb-16">
         <div className="section-container">
           <AnimateOnScroll>
             <h1

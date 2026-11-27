@@ -18,6 +18,7 @@ export interface Project {
     category: ProjectCategory;
     categoryLabel: { it: string; en: string };
     client: string;
+    clientEn?: string; // se assente, in inglese si usa client
     year: string;
     role: string;
     thumbnail: string;
@@ -143,6 +144,7 @@ export const projects: Project[] = [
         category: 'vfx',
         categoryLabel: { it: `VFX`, en: `VFX` },
         client: 'Riccardo Suriano (regista)',
+        clientEn: 'Riccardo Suriano (director)',
         year: '2024',
         role: 'VFX Artist',
         thumbnail: '/images/portfolio/along-came-ruby/along-came-ruby-hero.webp',
@@ -435,6 +437,7 @@ export const projects: Project[] = [
         category: 'vfx',
         categoryLabel: { it: `VFX`, en: `VFX` },
         client: 'Julien Temple (regista)',
+        clientEn: 'Julien Temple (director)',
         year: '2023',
         role: 'VFX Artist \u2014 Character Animation',
         thumbnail: '/images/portfolio/i-am-curious-johnny-documentario-hero.webp',
@@ -526,6 +529,7 @@ export const projects: Project[] = [
         category: 'post',
         categoryLabel: { it: 'Post Produzione', en: 'Post Production' },
         client: 'Valerio de Berardinis (regista)',
+        clientEn: 'Valerio de Berardinis (director)',
         year: '2016',
         role: 'Fotografia, VFX, Montaggio, Color Correction',
         thumbnail: '/images/portfolio/isole/isole-prua-nave-hero.webp',
@@ -1059,6 +1063,7 @@ export const projects: Project[] = [
         category: 'vfx',
         categoryLabel: { it: `VFX`, en: `VFX` },
         client: 'Anita Udeep (regista)',
+        clientEn: 'Anita Udeep (director)',
         year: '2023',
         role: 'VFX Supervisor / VFX Artist',
         thumbnail: '/images/portfolio/floverr/floverr-hero.webp',

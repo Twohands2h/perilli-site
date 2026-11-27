@@ -54,8 +54,8 @@ const services = [
     key: 'ai',
     titleIt: 'AI Video Production',
     titleEn: 'AI Video Production',
-    descIt: 'Generazione video con AI integrata nel workflow professionale. Runway, Veo, Kling — strumenti potenti guidati da 20 anni di occhio. L\'AI senza esperienza produce rumore. L\'AI con esperienza produce magia.',
-    descEn: 'AI video generation integrated into a professional workflow. Runway, Veo, Kling — powerful tools guided by 20 years of trained eye. AI without experience produces noise. AI with experience produces magic.',
+    descIt: 'Generazione video con AI integrata nel workflow professionale. Runway, Veo, Kling — strumenti potenti guidati da 20 anni di occhio. L\'AI genera. L\'esperienza decide cosa resta.',
+    descEn: 'AI video generation integrated into a professional workflow. Runway, Veo, Kling — powerful tools guided by 20 years of trained eye. AI generates. Experience decides what stays.',
     ctaIt: 'Scopri AI Video',
     ctaEn: 'Discover AI Video',
     href: { it: '/ai-video', en: '/en/ai-video' },
@@ -77,7 +77,7 @@ export default function ServicesSection() {
             className="font-bold text-text-primary tracking-[0.05em] mb-4"
             style={{ fontSize: 'clamp(1.25rem, 3.5vw, 2.25rem)' }}
           >
-            VFX <span className="text-accent">\</span> MOTION GRAPHIC <span className="text-accent">\</span> ANIMAZIONE
+            VFX <span className="text-accent">\</span> {isIt ? 'MOTION GRAPHIC' : 'MOTION GRAPHICS'} <span className="text-accent">\</span> {isIt ? 'ANIMAZIONE' : 'ANIMATION'}
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
             <strong className="text-text-primary">

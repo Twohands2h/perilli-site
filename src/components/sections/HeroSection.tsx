@@ -1,15 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Play, ArrowRight, X } from 'lucide-react';
 import Link from 'next/link';
 
-const SHOWREELS = [
+// Ordine dei reel nel popup (decisione di Piero, 27/11/2026): si apre sul primo, lo showreel AI.
+// Un reel è un video YouTube (youtubeId) oppure un MP4 del sito (mp4, lo stesso della pagina /ai-video).
+type Reel = { id: string; labelIt: string; labelEn: string; youtubeId?: string; mp4?: string; poster?: string };
+
+const SHOWREELS: Reel[] = [
+  { id: 'ai', labelIt: 'Showreel AI', labelEn: 'AI Showreel', mp4: '/videos/showreel-ai.mp4', poster: '/images/ai-video/showreel-ai-poster.webp' },
+  { id: 'full', labelIt: 'Showreel Completo', labelEn: 'Full Showreel', youtubeId: '0PMmLjg3FgU' },
   { id: 'motion', labelIt: 'Motion Graphics', labelEn: 'Motion Graphics', youtubeId: 'xIGeQyP2g6I' },
   { id: '3d', labelIt: 'Animazione 2D & 3D', labelEn: '2D & 3D Animation', youtubeId: 'ogr_oPb4drE' },
-  { id: 'full', labelIt: 'Showreel Completo', labelEn: 'Full Showreel', youtubeId: '0PMmLjg3FgU' },
 ];
+
+// MP4 in play all'apertura; se il browser blocca l'audio, riparte senza audio (i controlli restano).
+function Mp4Reel({ reel }: { reel: Reel }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }, [reel.id]);
+  return (
+    <video
+      ref={ref}
+      key={reel.id}
+      src={reel.mp4}
+      poster={reel.poster}
+      controls
+      playsInline
+      className="w-full h-full rounded-lg bg-black"
+    />
+  );
+}
 
 export default function HeroSection() {
   const t = useTranslations('hero');
@@ -17,7 +43,7 @@ export default function HeroSection() {
   const [showModal, setShowModal] = useState(false);
   const [activeReel, setActiveReel] = useState(SHOWREELS[0]);
 
-  const openReel = (reel: (typeof SHOWREELS)[number]) => { setActiveReel(reel); setShowModal(true); };
+  const openReel = (reel: Reel) => { setActiveReel(reel); setShowModal(true); };
 
   return (
     <>
@@ -62,7 +88,11 @@ export default function HeroSection() {
             ))}
           </div>
           <div className="w-full max-w-5xl aspect-video" onClick={(e) => e.stopPropagation()}>
-            <iframe key={activeReel.youtubeId} src={`https://www.youtube.com/embed/${activeReel.youtubeId}?autoplay=1&rel=0&modestbranding=1`} className="w-full h-full rounded-lg" style={{ border: 0 }} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
+            {activeReel.mp4 ? (
+              <Mp4Reel key={activeReel.id} reel={activeReel} />
+            ) : (
+              <iframe key={activeReel.youtubeId} src={`https://www.youtube.com/embed/${activeReel.youtubeId}?autoplay=1&rel=0&modestbranding=1`} className="w-full h-full rounded-lg" style={{ border: 0 }} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
+            )}
           </div>
         </div>
       )}

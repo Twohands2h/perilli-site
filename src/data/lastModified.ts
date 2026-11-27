@@ -4,6 +4,9 @@
 // Gli articoli del blog non vanno qui: usano già date / dateModified in posts.ts.
 // Chiave: il percorso italiano (per i case study: /portfolio/<slug>, vale anche per la versione EN).
 export const pageLastModified: Record<string, string> = {
+  '/': '2026-11-27',
+  '/portfolio': '2026-11-27',
+  '/ai-video': '2026-11-27',
   '/vfx': '2026-11-20',
   '/stanza-247': '2026-11-18',
   '/portfolio/vecchio-amaro-del-capo': '2026-11-17',

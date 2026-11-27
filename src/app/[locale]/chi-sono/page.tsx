@@ -26,7 +26,7 @@ export default function ChiSonoPage() {
   return (
     <article>
       {/* === HERO === */}
-      <section className="pt-24 pb-8 md:pt-32 lg:pt-40 md:pb-20">
+      <section className="pt-8 pb-8 md:pt-12 lg:pt-16 md:pb-20">
         <div className="section-container">
           <AnimateOnScroll>
             <h1

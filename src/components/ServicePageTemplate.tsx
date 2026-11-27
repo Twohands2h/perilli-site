@@ -167,7 +167,7 @@ export default function ServicePageTemplate({
   return (
     <article>
       {/* === HERO — mobile: pt-24 pb-8, md: pt-40 pb-20 === */}
-      <section className="pt-24 pb-8 md:pt-32 lg:pt-40 md:pb-12 lg:pb-20">
+      <section className="pt-8 pb-8 md:pt-12 lg:pt-16 md:pb-12 lg:pb-20">
         <div className="section-container">
           <AnimateOnScroll>
             <h1

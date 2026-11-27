@@ -11,7 +11,7 @@ export default function ThankYouContent() {
   // La richiesta viene contata dal server (generate_lead in /api/contact), anche senza consenso ai cookie.
 
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32">
+    <section className="pt-8 pb-16 md:pt-12 md:pb-24 lg:pt-16 lg:pb-32">
       <div className="section-container max-w-2xl mx-auto text-center">
         <div className="mb-8">
           <CheckCircle size={64} className="text-accent mx-auto mb-6" strokeWidth={1.5} />

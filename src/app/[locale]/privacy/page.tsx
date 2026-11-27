@@ -5,7 +5,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
     const isIt = locale === 'it';
 
     return (
-        <section className="pt-24 pb-10 md:pt-32 md:pb-16 lg:pt-40 lg:pb-20">
+        <section className="pt-8 pb-10 md:pt-12 md:pb-16 lg:pt-16 lg:pb-20">
             <div className="section-container max-w-text">
                 <h1
                     className="font-bold text-text-primary mb-6 md:mb-8"
