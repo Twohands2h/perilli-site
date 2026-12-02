@@ -70,7 +70,7 @@ export type Review = {
 }
 
 // Stesso file per streaming e download: ?download=1 forza il salvataggio.
-const ASP_V6 = `${MEDIA_BASE}/ArtSitePark_v06.mp4`
+const ASP_V8 = `${MEDIA_BASE}/ArtSitePark_v08.mp4`
 const AR_V6 = `${MEDIA_BASE}/AR_Leggende_spot15_v6.mp4`
 
 export const reviews: Review[] = [
@@ -83,61 +83,36 @@ export const reviews: Review[] = [
 
     versions: [
       {
-        id: 'v6',
-        name: 'Sesta stesura',
-        date: '2026-11-25',
+        id: 'v8',
+        name: 'Ottava stesura',
+        date: '2026-12-02',
         duration: '2:59',
-        stream: ASP_V6,
-        poster: '/images/review/art-site-park/art-site-park-v6-poster.webp',
+        stream: ASP_V8,
+        poster: '/images/review/art-site-park/art-site-park-v8-poster.webp',
         downloads: [
           {
             label: 'Video HD',
             spec: 'MP4 H.264 · 1920×1080 · 24 fps · stereo',
             size: '243 MB',
-            url: `${ASP_V6}?download=1`,
+            url: `${ASP_V8}?download=1`,
           },
         ],
       },
     ],
 
     intro: [
-      'Questa è la sesta stesura, costruita sulle tue osservazioni alla quinta. Il film scende a 2:59.',
-      'Sotto il player trovi le modifiche una per una, ciascuna con il punto del film in cui vederla.',
+      'Questa è l’ottava stesura. Rispetto alla sesta, l’ultima che hai visto, cambia solo la chiusura prima dei titoli di coda; tutto il resto del film è invariato.',
+      'Sotto il player trovi la modifica con il punto del film in cui vederla.',
     ],
 
 
-    // Le osservazioni di Carlo sulla v5, una per voce. Il timecode porta al punto in cui si vede la modifica.
-    chaptersTitle: 'Cosa è cambiato dalla v5',
+    // Cosa cambia rispetto all'ultima versione vista dal cliente (v6). Il timecode porta al punto in cui si vede.
+    chaptersTitle: 'Cosa è cambiato dalla v6',
     chapters: [
       {
-        title: 'Apertura',
-        note: 'Cartello su bianco più breve, ingresso nel parcheggio più corto: l’acqua arriva prima.',
-        time: 12.8, // 00:12:19 — entrano le caustiche
-      },
-      {
-        title: 'Cielo',
-        note: 'Inquadrature più lunghe e raccordi più morbidi: la sezione degli uccelli ha più respiro.',
-        time: 104, // 01:44:00
-      },
-      {
-        title: 'L’involucro',
-        note: 'Al posto di un ritorno ai murales: all’uscita dal mondo degli uccelli i mattoncini della facciata si animano e compongono un messaggio in alfabeto morse. Anche l’involucro viene trattato come i piani interni, senza interrompere la salita dal mare al cielo.',
-        time: 133, // 02:13:00 — i mattoncini si animano
-      },
-      {
-        title: 'Finale dal drone',
-        note: 'Tagliato il doppio giro: il movimento si chiude in un solo passaggio.',
-        time: 145.5, // 02:25:12
-      },
-      {
-        title: 'I quattro animali',
-        note: 'Più grandi e illuminati con la luce del tramonto, leggibili anche in campo lungo: sono loro il legame tra l’esterno e i mondi attraversati.',
-        time: 150.6, // 02:30:14
-      },
-      {
-        title: 'Titoli di coda',
-        note: 'Più stretti, senza pause tra il titolo e «Il mondo dentro».',
-        time: 163.7, // 02:43:17
+        title: 'Ultima ripresa dal drone',
+        note: 'Prima dei titoli di coda l’uccello resta a distanza, nel cielo del tramonto.',
+        time: 160.75, // 02:40:18
       },
     ],
 
