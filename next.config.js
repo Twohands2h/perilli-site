@@ -39,6 +39,28 @@ const nextConfig = {
         source: '/images/portfolio/art-site-park/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, noimageindex' }],
       },
+      // Mini-sito Selected Work e pitch dei progetti in sviluppo: fuori dagli indici
+      // anche a livello HTTP (i PDF non hanno meta tag, serve l'header).
+      {
+        source: '/selected-work/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
+      },
+      {
+        source: '/en/selected-work/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
+      },
+      {
+        source: '/pitch/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
+      {
+        source: '/images/films/tempus-fugit/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, noimageindex' }],
+      },
+      {
+        source: '/images/films/io-sono-qui/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, noimageindex' }],
+      },
     ];
   },
   async redirects() {
