@@ -104,8 +104,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body className="font-sans bg-background text-text-primary min-h-screen flex flex-col">
-        <PersonSchema />
-        <LocalBusinessSchema />
+        <PersonSchema locale={locale} />
+        <LocalBusinessSchema locale={locale} />
         <NextIntlClientProvider messages={messages}>
           <ConsentProvider>
             <Header />

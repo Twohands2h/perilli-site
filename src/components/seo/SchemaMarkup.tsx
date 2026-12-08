@@ -1,7 +1,8 @@
 /**
  * Schema.org JSON-LD Markup Components
  *
- * PersonSchema + LocalBusinessSchema → layout.tsx (global, every page)
+ * PersonSchema + LocalBusinessSchema → layout.tsx (global, every page, localized IT/EN)
+ * ProfilePageSchema → chi-sono/layout.tsx (Chi Sono / About only)
  * WebSiteSchema → page.tsx (homepage only)
  * ServiceSchema → service pages
  * VideoObjectSchema → portfolio projects with video
@@ -17,8 +18,11 @@ const BUSINESS_ID = 'https://pieroperilli.com/#business';
 const PROFILE_IMAGE =
   'https://pieroperilli.com/images/piero-perilli-vfx-artist-artigiano-digitale-roma.jpg';
 
+type SchemaLocale = 'it' | 'en' | string;
+
 // ── PERSON ──────────────────────────────────────────────────
-export function PersonSchema() {
+export function PersonSchema({ locale = 'it' }: { locale?: SchemaLocale }) {
+  const isIt = locale !== 'en';
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -28,15 +32,18 @@ export function PersonSchema() {
     familyName: 'Perilli',
     url: 'https://pieroperilli.com',
     image: PROFILE_IMAGE,
-    jobTitle: 'VFX Artist e Artigiano Digitale',
-    description:
-      "VFX Artist con oltre 20 anni di esperienza in post-produzione per cinema, advertising e brand. Specializzato in VFX, motion graphics, animazione 3D, color grading e AI video production. Unisce la precisione artigianale dell'orologiaio all'integrazione di strumenti di intelligenza artificiale nel workflow professionale.",
+    jobTitle: isIt ? 'VFX Artist e Artigiano Digitale' : 'VFX Artist and Digital Artisan',
+    description: isIt
+      ? "VFX Artist con oltre 20 anni di esperienza in post-produzione per cinema, advertising e brand. Specializzato in VFX, motion graphics, animazione 3D, color grading e AI video production. Unisce la precisione artigianale dell'orologiaio all'integrazione di strumenti di intelligenza artificiale nel workflow professionale."
+      : "VFX artist with over 20 years of post-production experience in film, advertising and brand content. Specialised in VFX, motion graphics, 3D animation, color grading and AI video production. Brings a watchmaker's precision to the integration of artificial intelligence tools into a professional workflow.",
     telephone: '+39-392-018-7759',
     email: 'info@pieroperilli.com',
     nationality: { '@type': 'Country', name: 'Italy' },
     knowsLanguage: ['it', 'en'],
-    homeLocation: {
+    // Indirizzo completo solo sull'entità #business; qui solo la città di lavoro.
+    workLocation: {
       '@type': 'Place',
+      name: isIt ? 'Roma, Italia' : 'Rome, Italy',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Roma',
@@ -44,43 +51,64 @@ export function PersonSchema() {
         addressCountry: 'IT',
       },
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Roma',
-      addressRegion: 'Lazio',
-      addressCountry: 'IT',
-    },
     hasOccupation: {
       '@type': 'Occupation',
-      name: 'VFX Artist e Motion Graphics Designer',
+      name: isIt ? 'VFX Artist e Motion Graphics Designer' : 'VFX Artist and Motion Graphics Designer',
       occupationalCategory: '27-1014.00', // ONET: Multimedia Artists and Animators
     },
-    knowsAbout: [
-      'Visual Effects (VFX)',
-      'VFX compositing',
-      'Green screen e chroma keying',
-      'Motion Graphics',
-      'Animazione 3D',
-      'Character animation',
-      'Color Grading',
-      'DaVinci Resolve',
-      'After Effects',
-      '3ds Max',
-      'ZBrush',
-      'Unreal Engine',
-      'Character Creator',
-      'tyFlow',
-      'AI Video Production',
-      'Runway',
-      'Google Veo',
-      'Kling AI',
-      'Higgsfield',
-      'Post-produzione cinematografica',
-      'Post-produzione advertising',
-      'Set extension',
-      'Motion tracking',
-      'Simulazioni particellari',
-    ],
+    knowsAbout: isIt
+      ? [
+          'Visual Effects (VFX)',
+          'VFX compositing',
+          'Green screen e chroma keying',
+          'Motion Graphics',
+          'Animazione 3D',
+          'Character animation',
+          'Color Grading',
+          'DaVinci Resolve',
+          'After Effects',
+          '3ds Max',
+          'ZBrush',
+          'Unreal Engine',
+          'Character Creator',
+          'tyFlow',
+          'AI Video Production',
+          'Runway',
+          'Google Veo',
+          'Kling AI',
+          'Higgsfield',
+          'Post-produzione cinematografica',
+          'Post-produzione advertising',
+          'Set extension',
+          'Motion tracking',
+          'Simulazioni particellari',
+        ]
+      : [
+          'Visual Effects (VFX)',
+          'VFX Compositing',
+          'Green Screen and Chroma Keying',
+          'Motion Graphics',
+          '3D Animation',
+          'Character Animation',
+          'Color Grading',
+          'DaVinci Resolve',
+          'After Effects',
+          '3ds Max',
+          'ZBrush',
+          'Unreal Engine',
+          'Character Creator',
+          'tyFlow',
+          'AI Video Production',
+          'Runway',
+          'Google Veo',
+          'Kling AI',
+          'Higgsfield',
+          'Film Post-Production',
+          'Advertising Post-Production',
+          'Set Extension',
+          'Motion Tracking',
+          'Particle Simulations',
+        ],
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
@@ -172,7 +200,9 @@ export function PersonSchema() {
       'https://www.linkedin.com/in/piero-perilli-26b26658/',
       'https://www.instagram.com/pieroperilli/',
       'https://www.behance.net/pieroperilli',
+      'https://www.rlfcindustry.it/en/public/crew_profiles/piero-perilli',
     ],
+    // #business = attività professionale Piero Perilli (non MM Productions)
     worksFor: { '@id': BUSINESS_ID },
   };
 
@@ -184,117 +214,119 @@ export function PersonSchema() {
   );
 }
 
-// ── LOCAL BUSINESS / PROFESSIONAL SERVICE ───────────────────
-export function LocalBusinessSchema() {
+// ── LOCAL BUSINESS ──────────────────────────────────────────
+// Allineato alla scheda Google Business Profile pubblica "Piero Perilli".
+// Niente geo (non abbiamo coordinate verificate della sede) e niente priceRange.
+// sameAs volutamente assente: IMDb / LinkedIn / Instagram / Behance descrivono la Person.
+export function LocalBusinessSchema({ locale = 'it' }: { locale?: SchemaLocale }) {
+  const isIt = locale !== 'en';
+  const base = 'https://pieroperilli.com';
+  const servicePath = (it: string, en: string) => (isIt ? `${base}${it}` : `${base}/en${en}`);
+
+  const services = [
+    {
+      name: 'Visual Effects (VFX)',
+      description: isIt
+        ? 'Compositing, green screen, set extension, motion tracking, effetti particellari e clean-up per cinema, advertising e digital content.'
+        : 'Compositing, green screen, set extension, motion tracking, particle effects and clean-up for film, advertising and digital content.',
+      url: servicePath('/vfx', '/vfx'),
+    },
+    {
+      name: 'Motion Graphics',
+      description: isIt
+        ? 'Animazioni grafiche, infografiche animate, titoli, loghi animati ed elementi UI per brand, campagne e contenuti digitali.'
+        : 'Graphic animation, animated infographics, titles, animated logos and UI elements for brands, campaigns and digital content.',
+      url: servicePath('/motion-graphics', '/motion-graphics'),
+    },
+    {
+      name: isIt ? 'Animazione 3D' : '3D Animation',
+      description: isIt
+        ? 'Modellazione, texturing, lighting, rendering e animazione 3D di prodotti, personaggi e ambienti per cinema, pubblicità e presentazione aziendale.'
+        : '3D modelling, texturing, lighting, rendering and animation of products, characters and environments for film, advertising and corporate presentations.',
+      url: servicePath('/animazione-3d', '/3d-animation'),
+    },
+    {
+      name: isIt ? 'Post Produzione Video' : 'Video Post-Production',
+      description: isIt
+        ? 'Montaggio, color grading e finishing professionale in DaVinci Resolve per cinema, TV e digital. Workflow integrato con VFX e motion graphics.'
+        : 'Editing, color grading and professional finishing in DaVinci Resolve for film, TV and digital. Integrated workflow with VFX and motion graphics.',
+      url: servicePath('/post-produzione', '/post-production'),
+    },
+    {
+      name: 'AI Video Production',
+      description: isIt
+        ? 'Generazione video con AI (Runway, Google Veo, Kling, Higgsfield) integrata nel workflow professionale di post-produzione. Strumenti potenziati da oltre 20 anni di esperienza visiva.'
+        : 'AI video generation (Runway, Google Veo, Kling, Higgsfield) integrated into a professional post-production workflow, guided by over 20 years of visual experience.',
+      url: servicePath('/ai-video', '/ai-video'),
+    },
+  ];
+
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'LocalBusiness',
     '@id': BUSINESS_ID,
-    name: 'Piero Perilli — VFX, Motion Graphics e Post Produzione',
-    alternateName: 'Piero Perilli — Artigiano Digitale',
-    url: 'https://pieroperilli.com',
+    name: 'Piero Perilli',
+    alternateName: isIt
+      ? 'Piero Perilli — VFX Artist e Artigiano Digitale'
+      : 'Piero Perilli — VFX Artist and Digital Artisan',
+    url: base,
     image: PROFILE_IMAGE,
     logo: 'https://pieroperilli.com/images/logo-white.png',
-    description:
-      'Studio freelance di post-produzione video a Roma: VFX, motion graphics, animazione 3D, color grading e AI video production. Un unico interlocutore dal concept al master finale per agenzie, produzioni cinematografiche e brand.',
+    description: isIt
+      ? 'Attività professionale di Piero Perilli, VFX artist e specialista di post-produzione a Roma con oltre 20 anni di esperienza. VFX e compositing, motion graphics, animazione 3D, color grading, montaggio e AI video production per cinema, advertising e brand.'
+      : 'The professional practice of Piero Perilli, a Rome-based VFX artist and post-production specialist with over 20 years of experience. VFX and compositing, motion graphics, 3D animation, color grading, editing and AI video production for film, advertising and brands.',
     telephone: '+39-392-018-7759',
     email: 'info@pieroperilli.com',
-    priceRange: '€€€',
     vatID: 'IT10343871009',
     founder: { '@id': PERSON_ID },
-    provider: { '@id': PERSON_ID },
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Via di Boccea, 315a',
+      postalCode: '00167',
       addressLocality: 'Roma',
-      addressRegion: 'Lazio',
+      addressRegion: 'RM',
       addressCountry: 'IT',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 41.9028,
-      longitude: 12.4964,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+39-392-018-7759',
+      email: 'info@pieroperilli.com',
+      availableLanguage: ['Italian', 'English'],
     },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'https://schema.org/Monday',
+          'https://schema.org/Tuesday',
+          'https://schema.org/Wednesday',
+          'https://schema.org/Thursday',
+          'https://schema.org/Friday',
+        ],
+        opens: '09:30',
+        closes: '18:30',
+      },
+    ],
     areaServed: [
       { '@type': 'Country', name: 'Italy' },
-      { '@type': 'Place', name: 'Europa' },
-    ],
-    serviceType: [
-      'Visual Effects',
-      'Motion Graphics',
-      'Animazione 3D',
-      'Post Produzione Video',
-      'AI Video Production',
-      'Color Grading',
-      'Compositing',
+      { '@type': 'Place', name: isIt ? 'Europa' : 'Europe' },
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servizi di Post-Produzione Video',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Visual Effects (VFX)',
-            description:
-              'Compositing, green screen, set extension, motion tracking, effetti particellari e clean-up per cinema, advertising e digital content.',
-            url: 'https://pieroperilli.com/vfx',
-            provider: { '@id': BUSINESS_ID },
-          },
+      name: isIt ? 'Servizi di Post-Produzione Video' : 'Video Post-Production Services',
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.name,
+          serviceType: service.name,
+          description: service.description,
+          url: service.url,
+          provider: { '@id': BUSINESS_ID },
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Motion Graphics',
-            description:
-              'Animazioni grafiche, infografiche animate, titoli, loghi animati ed elementi UI per brand, campagne e contenuti digitali.',
-            url: 'https://pieroperilli.com/motion-graphics',
-            provider: { '@id': BUSINESS_ID },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Animazione 3D',
-            description:
-              'Modellazione, texturing, lighting, rendering e animazione 3D di prodotti, personaggi e ambienti per cinema, pubblicità e presentazione aziendale.',
-            url: 'https://pieroperilli.com/animazione-3d',
-            provider: { '@id': BUSINESS_ID },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Post Produzione Video',
-            description:
-              'Montaggio, color grading e finishing professionale in DaVinci Resolve per cinema, TV e digital. Workflow integrato con VFX e motion graphics.',
-            url: 'https://pieroperilli.com/post-produzione',
-            provider: { '@id': BUSINESS_ID },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'AI Video Production',
-            description:
-              'Generazione video con AI (Runway, Google Veo, Kling, Higgsfield) integrata nel workflow professionale di post-produzione. Strumenti potenziati da oltre 20 anni di esperienza visiva.',
-            url: 'https://pieroperilli.com/ai-video',
-            provider: { '@id': BUSINESS_ID },
-          },
-        },
-      ],
+      })),
     },
-    openingHours: 'Mo-Fr 09:00-18:00',
-    sameAs: [
-      'https://www.imdb.com/it/name/nm3859505/',
-      'https://www.linkedin.com/in/piero-perilli-26b26658/',
-      'https://www.instagram.com/pieroperilli/',
-      'https://www.behance.net/pieroperilli',
-    ],
   };
 
   return (
@@ -314,16 +346,18 @@ interface ServiceSchemaProps {
 }
 
 export function ServiceSchema({ name, description, url, image }: ServiceSchemaProps) {
+  // Le pagine EN passano url con prefisso /en/
+  const isEn = url.startsWith('/en/');
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
     description,
     url: `https://pieroperilli.com${url}`,
-    provider: { '@id': PERSON_ID },
+    provider: { '@id': BUSINESS_ID },
     areaServed: [
       { '@type': 'Country', name: 'Italy' },
-      { '@type': 'Place', name: 'Europa' },
+      { '@type': 'Place', name: isEn ? 'Europe' : 'Europa' },
     ],
     ...(image && { image }),
   };
@@ -503,6 +537,36 @@ export function BreadcrumbSchema({ items }: { items: BreadcrumbItem[] }) {
       name: item.name,
       item: `https://pieroperilli.com${item.url}`,
     })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+// ── PROFILE PAGE (Chi Sono / About only) ───────────────────
+// Riferisce la Person globale tramite @id: nessuna seconda Person completa.
+export function ProfilePageSchema({ locale = 'it' }: { locale?: SchemaLocale }) {
+  const isIt = locale !== 'en';
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: isIt ? 'https://pieroperilli.com/chi-sono' : 'https://pieroperilli.com/en/about',
+    name: isIt
+      ? 'Chi è Piero Perilli | Artigiano Digitale e VFX Artist Roma'
+      : 'About Piero Perilli | Digital Artisan & VFX Artist Rome',
+    description: isIt
+      ? 'Da orologiaio a VFX artist: 20+ anni di post-produzione professionale a Roma. Effetti visivi, color grading e motion graphics per cinema e advertising.'
+      : 'From watchmaker to VFX artist: 20+ years of professional post-production in Rome. Visual effects, color grading and motion graphics for film and ads.',
+    inLanguage: isIt ? 'it' : 'en',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: 'Piero Perilli',
+    },
   };
 
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
-import { BreadcrumbSchema } from '@/components/seo/SchemaMarkup';
+import { BreadcrumbSchema, ProfilePageSchema } from '@/components/seo/SchemaMarkup';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return locale === 'it' ? {
@@ -24,6 +24,7 @@ export default function ChiSonoLayout({ children, params: { locale } }: { childr
                 { name: 'Home', url: isIt ? '/' : '/en' },
                 { name: isIt ? 'Chi Sono' : 'About', url: isIt ? '/chi-sono' : '/en/about' },
             ]} />
+            <ProfilePageSchema locale={locale} />
             {children}
         </>
     );

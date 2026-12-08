@@ -228,7 +228,8 @@ export default function ContattiPage() {
                 <Phone size={14} className="shrink-0" /> +39 392 018 7759
               </a>
               <span className="flex items-center gap-2 text-sm text-text-muted">
-                <MapPin size={14} className="shrink-0" /> Roma, Italia
+                <MapPin size={14} className="shrink-0" />{' '}
+                {isIt ? 'Via di Boccea 315a · 00167 Roma, Italia' : 'Via di Boccea 315a · 00167 Rome, Italy'}
               </span>
             </div>
           </div>
