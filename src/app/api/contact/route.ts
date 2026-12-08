@@ -161,6 +161,9 @@ async function sendLeadToGA(request: Request, projectType?: string): Promise<voi
     if (!measurementId || !apiSecret || measurementId === 'G-XXXXXXXXXX') return;
 
     const cookies = parseCookies(request.headers.get('cookie'));
+    // Browser escluso con ?pp_noga=1 (test personali): nessun generate_lead.
+    // L'email del contatto parte comunque: questo controllo riguarda solo Analytics.
+    if (cookies['pp_noga'] === '1') return;
     const consented = cookies['pp_consent'] === 'true';
     const gaCookie = consented ? cookies['_ga'] : undefined; // GA1.1.123456789.1700000000
     const clientId = gaCookie?.split('.').slice(-2).join('.')

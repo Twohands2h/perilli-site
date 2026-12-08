@@ -20,7 +20,11 @@ const PRIVATE_PATH = /^\/(en\/)?(crm|studio)(\/|$)/;
 const CLARITY_EXCLUDED_PATH = /^\/(en\/)?review(\/|$)/;
 // Per escludere il proprio browser: aprire una volta https://pieroperilli.com/?pp_noga=1
 // (per riattivare: ?pp_noga=0). Vale per quel browser, finché non si cancellano i dati del sito.
+// La scelta è salvata in localStorage e in un cookie tecnico pp_noga=1: il cookie serve solo
+// a far sapere anche al server (/api/contact) di non inviare generate_lead. Non è un cookie
+// di tracciamento: memorizza la scelta di NON essere misurati, quindi si salva anche senza consenso.
 const OPT_OUT_KEY = 'pp_noga';
+const OPT_OUT_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 anno (Safari lo limita a 7 giorni: si rinnova a ogni visita)
 
 declare global {
   interface Window {
@@ -34,18 +38,61 @@ function isPrivatePath(): boolean {
   return PRIVATE_PATH.test(window.location.pathname);
 }
 
+function hasOptOutCookie(): boolean {
+  return document.cookie.split(';').some((c) => c.trim() === `${OPT_OUT_KEY}=1`);
+}
+
+function writeOptOutCookie(on: boolean) {
+  document.cookie = on
+    ? `${OPT_OUT_KEY}=1; path=/; max-age=${OPT_OUT_COOKIE_MAX_AGE}; SameSite=Lax; Secure`
+    : `${OPT_OUT_KEY}=; path=/; max-age=0; SameSite=Lax; Secure`;
+}
+
+// Legge ?pp_noga=1 / ?pp_noga=0 e allinea localStorage e cookie.
+// Gira al primo caricamento, indipendentemente dal consenso, e solo sul dominio di produzione.
+function syncOptOut(): void {
+  if (typeof window === 'undefined') return;
+  if (window.location.hostname !== PRODUCTION_HOST) return;
+  let flag: string | null = null;
+  try {
+    flag = new URLSearchParams(window.location.search).get(OPT_OUT_KEY);
+  } catch {
+    // URL non leggibile: nessun cambio
+  }
+  let optedOut = flag === '1';
+  try {
+    if (flag === '1') localStorage.setItem(OPT_OUT_KEY, '1');
+    if (flag === '0') localStorage.removeItem(OPT_OUT_KEY);
+    if (flag === null && localStorage.getItem(OPT_OUT_KEY) === '1') optedOut = true;
+  } catch {
+    // storage non disponibile: resta il cookie
+  }
+  try {
+    if (flag === '0') writeOptOutCookie(false);
+    else if (optedOut || (flag === null && hasOptOutCookie())) writeOptOutCookie(true);
+  } catch {
+    // cookie non scrivibili: resta localStorage
+  }
+}
+
+function isOptedOut(): boolean {
+  try {
+    if (localStorage.getItem(OPT_OUT_KEY) === '1') return true;
+  } catch {
+    // storage non disponibile: si controlla il cookie
+  }
+  try {
+    return hasOptOutCookie();
+  } catch {
+    return false;
+  }
+}
+
 function trackingAllowed(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.location.hostname !== PRODUCTION_HOST) return false;
   if (isPrivatePath()) return false;
-  try {
-    const flag = new URLSearchParams(window.location.search).get(OPT_OUT_KEY);
-    if (flag === '1') localStorage.setItem(OPT_OUT_KEY, '1');
-    if (flag === '0') localStorage.removeItem(OPT_OUT_KEY);
-    if (localStorage.getItem(OPT_OUT_KEY) === '1') return false;
-  } catch {
-    // storage non disponibile: si misura normalmente
-  }
+  if (isOptedOut()) return false;
   return true;
 }
 
@@ -71,6 +118,13 @@ function videoParams(video: HTMLVideoElement): Record<string, string> {
 
 export default function AnalyticsScripts() {
   const { consented } = useConsent();
+
+  // ── Opt-out personale (pp_noga) ───────────────────────────
+  // Prima di tutto e senza aspettare il consenso: chi apre ?pp_noga=1 senza aver accettato
+  // i cookie deve risultare escluso anche per il generate_lead inviato dal server.
+  useEffect(() => {
+    syncOptOut();
+  }, []);
 
   // ── Google Analytics 4 ────────────────────────────────────
   useEffect(() => {
