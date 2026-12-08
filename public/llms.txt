@@ -1,27 +1,44 @@
-# Piero Perilli — VFX Artist & Post Production Supervisor
+# Piero Perilli — VFX Artist & Digital Artisan
 
-> Digital craftsman with 20+ years of experience in visual effects, motion graphics, color grading, and video post-production. Based in Rome, Italy.
+> Rome-based VFX artist and digital artisan with 20+ years of professional experience in visual effects, post-production, motion graphics, 3D animation, color grading and AI-assisted video production for film, advertising and brands.
+
+The integrated workflow reduces handoffs between disciplines and helps preserve creative and technical continuity from source material through final delivery. The most effective production method — traditional, AI-assisted or hybrid — is chosen project by project.
+
+Creator of Rewake (https://rewake.studio), a workflow and production-memory system developed for AI filmmaking.
 
 ## Services
 
-- **Visual Effects (VFX):** Compositing, green screen, set extension, tracking, rotoscoping, clean-up for cinema, commercials and digital content
-- **Motion Graphics:** Brand animations, campaign graphics, title sequences, infographics, animated logos
-- **3D Animation:** Product visualization, character animation, digital environments, Unreal Engine 5, tyFlow simulations
-- **Video Post-Production:** Editing, color grading (DaVinci Resolve certified), finishing, conforming, mastering
-- **AI Video Production:** Hybrid AI + traditional workflow using Runway, Veo, Kling AI, guided by 20 years of VFX experience. Creator of Rewake (rewake.studio), a film memory system for organizing AI film productions
+- [Visual Effects (VFX)](https://pieroperilli.com/en/vfx) — compositing, tracking, clean-up, green screen, set extension and visual effects for film and advertising.
+- [Motion Graphics](https://pieroperilli.com/en/motion-graphics) — 2D/3D motion design, titles, animated graphics and visual storytelling.
+- [3D Animation](https://pieroperilli.com/en/3d-animation) — product animation, environments, characters and simulation.
+- [Video Post-Production](https://pieroperilli.com/en/post-production) — editing, color grading, finishing and mastering.
+- [AI Video Production](https://pieroperilli.com/en/ai-video) — professional hybrid workflows combining generative AI with traditional VFX and post-production.
 
-## Competitive Advantage
+## Profile
 
-Piero offers a fully integrated workflow: VFX, motion graphics, color grading, and editing in a single pipeline. No handoffs between specialists, no intermediaries. This means faster turnaround, lower costs, and better creative coherence for clients.
+- [About Piero Perilli](https://pieroperilli.com/en/about)
+- [Portfolio](https://pieroperilli.com/en/portfolio)
+- [Blog](https://pieroperilli.com/en/blog)
 
-## Key Clients
+## Selected public work
 
-Gucci, Save the Children, History Channel, RaiPlay, RAI, Guerciotti, Sky, Babingtons, VETRYA
+- [Vecchio Amaro del Capo — Capo That Moment](https://pieroperilli.com/en/portfolio/vecchio-amaro-del-capo)
+- [Stanza 247](https://pieroperilli.com/en/stanza-247)
+- [Guerciotti 60 Years](https://pieroperilli.com/en/portfolio/guerciotti-60-anni)
+
+## Professional articles
+
+- [AI and VFX in commercials: what changes on set in a hybrid production](https://pieroperilli.com/en/blog/ai-vfx-commercials-hybrid-production-on-set)
+- [AI vs traditional VFX: how to choose](https://pieroperilli.com/en/blog/ai-vs-traditional-vfx-how-to-choose)
+
+## Clients
+
+Gucci, Save the Children, History Channel / Sky, RaiPlay, RAI Documentari, Guerciotti, Babingtons, Vetrya
 
 ## Credentials
 
-- 20+ years professional experience
-- IMDB verified filmography: https://www.imdb.com/it/name/nm3859505/
+- 20+ years of professional experience
+- IMDb filmography: https://www.imdb.com/it/name/nm3859505/
 - DaVinci Resolve certified
 - Tools: After Effects, DaVinci Resolve, 3ds Max, ZBrush, Unreal Engine 5, Runway, Veo, Kling AI
 
