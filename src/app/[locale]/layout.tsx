@@ -44,7 +44,7 @@ export async function generateMetadata({
       locale: isIt ? 'it_IT' : 'en_US',
       alternateLocale: isIt ? 'en_US' : 'it_IT',
       url: getPageOgUrl('/', locale),
-      siteName: 'Piero Perilli — Artigiano Digitale',
+      siteName: isIt ? 'Piero Perilli — Artigiano Digitale' : 'Piero Perilli — Digital Artisan',
       title: isIt
         ? 'Piero Perilli | VFX Artist e Post Produzione Roma'
         : 'Piero Perilli | VFX Artist & Post Production Rome',

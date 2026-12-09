@@ -1,21 +1,29 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import { ServiceSchema, BreadcrumbSchema, FAQSchema, SpeakableSchema } from '@/components/seo/SchemaMarkup';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { serviceFAQs } from '@/data/faqs';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  return locale === 'it' ? {
-    title: 'Motion Graphics Roma | Piero Perilli',
-    description: 'Motion graphics professionali a Roma per spot, campagne advertising e contenuti digitali. Animazione 2D/3D, titoli e visual storytelling.',
+  const isIt = locale === 'it';
+  const title = isIt
+    ? 'Motion Graphics Roma | Piero Perilli'
+    : 'Motion Graphics Rome Italy | Piero Perilli';
+  const description = isIt
+    ? 'Motion graphics professionali a Roma per spot, campagne advertising e contenuti digitali. Animazione 2D/3D, titoli e visual storytelling.'
+    : 'Professional motion graphics in Rome for commercials, title sequences and advertising campaigns. 2D/3D animation, infographics and visual storytelling.';
+
+  return {
+    title,
+    description,
     alternates: getPageAlternates('/motion-graphics', locale),
-    openGraph: getPageOpenGraph('/motion-graphics', locale),
-  } : {
-    title: 'Motion Graphics Rome Italy | Piero Perilli',
-    description: 'Professional motion graphics in Rome for commercials, title sequences and advertising campaigns. 2D/3D animation, infographics and visual storytelling.',
-    alternates: getPageAlternates('/motion-graphics', locale),
-    openGraph: getPageOpenGraph('/motion-graphics', locale),
+    openGraph: {
+      ...getPageOpenGraph('/motion-graphics', locale),
+      title,
+      description,
+    },
+    twitter: getPageTwitter(title, description),
   };
 }
 

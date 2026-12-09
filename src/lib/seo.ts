@@ -51,7 +51,9 @@ export function getPageOpenGraph(itPath: string, locale: string) {
     type: 'website' as const,
     locale: isIt ? 'it_IT' : 'en_US',
     alternateLocale: isIt ? 'en_US' : 'it_IT',
-    siteName: 'Piero Perilli — Artigiano Digitale',
+    siteName: isIt
+      ? 'Piero Perilli — Artigiano Digitale'
+      : 'Piero Perilli — Digital Artisan',
     images: [
       {
         url: `${BASE_URL}/images/og-image.jpg`,
@@ -62,5 +64,26 @@ export function getPageOpenGraph(itPath: string, locale: string) {
           : 'Piero Perilli — VFX Artist and Digital Craftsman, Rome',
       },
     ],
+  };
+}
+
+/**
+ * Twitter/X card for a page, with the page's own title and description.
+ * No twitter:site / twitter:creator: the project has no X handle.
+ */
+export function getPageTwitter(
+  title: string,
+  description: string,
+  image = '/images/og-image.jpg'
+) {
+  const imageUrl = image.startsWith('http')
+    ? image
+    : `${BASE_URL}${image}`;
+
+  return {
+    card: 'summary_large_image' as const,
+    title,
+    description,
+    images: [imageUrl],
   };
 }

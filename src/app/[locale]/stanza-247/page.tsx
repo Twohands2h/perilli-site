@@ -52,7 +52,7 @@ export function generateMetadata({ params: { locale } }: Props): Metadata {
     openGraph: {
       type: 'video.movie',
       url: getPageOgUrl(PATH, locale),
-      siteName: 'Piero Perilli — Artigiano Digitale',
+      siteName: isIt ? 'Piero Perilli — Artigiano Digitale' : 'Piero Perilli — Digital Artisan',
       locale: isIt ? 'it_IT' : 'en_US',
       alternateLocale: isIt ? 'en_US' : 'it_IT',
       title: t.meta.title,

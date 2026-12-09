@@ -1,18 +1,26 @@
 import type { Metadata } from 'next';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import { BreadcrumbSchema, ProfilePageSchema } from '@/components/seo/SchemaMarkup';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-    return locale === 'it' ? {
-        title: 'Chi è Piero Perilli | Artigiano Digitale e VFX Artist Roma',
-        description: 'Da orologiaio a VFX artist: 20+ anni di post-produzione professionale a Roma. Effetti visivi, color grading e motion graphics per cinema e advertising.',
+    const isIt = locale === 'it';
+    const title = isIt
+        ? 'Chi è Piero Perilli | Artigiano Digitale e VFX Artist Roma'
+        : 'About Piero Perilli | Digital Artisan & VFX Artist Rome';
+    const description = isIt
+        ? 'Da orologiaio a VFX artist: 20+ anni di post-produzione professionale a Roma. Effetti visivi, color grading e motion graphics per cinema e advertising.'
+        : 'From watchmaker to VFX artist: 20+ years of professional post-production in Rome. Visual effects, color grading and motion graphics for film and ads.';
+
+    return {
+        title,
+        description,
         alternates: getPageAlternates('/chi-sono', locale),
-        openGraph: getPageOpenGraph('/chi-sono', locale),
-    } : {
-        title: 'About Piero Perilli | Digital Artisan & VFX Artist Rome',
-        description: 'From watchmaker to VFX artist: 20+ years of professional post-production in Rome. Visual effects, color grading and motion graphics for film and ads.',
-        alternates: getPageAlternates('/chi-sono', locale),
-        openGraph: getPageOpenGraph('/chi-sono', locale),
+        openGraph: {
+            ...getPageOpenGraph('/chi-sono', locale),
+            title,
+            description,
+        },
+        twitter: getPageTwitter(title, description),
     };
 }
 

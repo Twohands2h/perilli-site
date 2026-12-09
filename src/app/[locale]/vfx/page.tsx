@@ -1,21 +1,29 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import { ServiceSchema, BreadcrumbSchema, FAQSchema, SpeakableSchema } from '@/components/seo/SchemaMarkup';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import { serviceFAQs } from '@/data/faqs';
 import type { Metadata } from 'next';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  return locale === 'it' ? {
-    title: 'VFX per spot pubblicitari e cinema a Roma | Piero Perilli',
-    description: 'Partner VFX per agenzie e produzioni, da Roma in tutta Italia: compositing, green screen, set extension e AI integrata per spot pubblicitari e cinema.',
+  const isIt = locale === 'it';
+  const title = isIt
+    ? 'VFX per spot pubblicitari e cinema a Roma | Piero Perilli'
+    : 'VFX for Commercials and Film in Rome, Italy | Piero Perilli';
+  const description = isIt
+    ? 'Partner VFX per agenzie e produzioni, da Roma in tutta Italia: compositing, green screen, set extension e AI integrata per spot pubblicitari e cinema.'
+    : 'VFX partner for agencies and productions, from Rome across Italy and abroad: compositing, green screen, set extension and integrated AI for commercials and film.';
+
+  return {
+    title,
+    description,
     alternates: getPageAlternates('/vfx', locale),
-    openGraph: getPageOpenGraph('/vfx', locale),
-  } : {
-    title: 'VFX for Commercials and Film in Rome, Italy | Piero Perilli',
-    description: 'VFX partner for agencies and productions, from Rome across Italy and abroad: compositing, green screen, set extension and integrated AI for commercials and film.',
-    alternates: getPageAlternates('/vfx', locale),
-    openGraph: getPageOpenGraph('/vfx', locale),
+    openGraph: {
+      ...getPageOpenGraph('/vfx', locale),
+      title,
+      description,
+    },
+    twitter: getPageTwitter(title, description),
   };
 }
 

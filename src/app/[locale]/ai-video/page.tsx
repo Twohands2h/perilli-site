@@ -1,21 +1,29 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import { ServiceSchema, BreadcrumbSchema, FAQSchema, SpeakableSchema } from '@/components/seo/SchemaMarkup';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { serviceFAQs } from '@/data/faqs';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  return locale === 'it' ? {
-    title: 'AI Video Production Italia | Piero Perilli',
-    description: 'AI video production in Italia. Generazione video con Runway, Veo e Kling, guidata da 20 anni di esperienza VFX. Workflow ibrido AI + tradizionale.',
+  const isIt = locale === 'it';
+  const title = isIt
+    ? 'AI Video Production Italia | Piero Perilli'
+    : 'AI Video Production Italy | Piero Perilli';
+  const description = isIt
+    ? 'AI video production in Italia. Generazione video con Runway, Veo e Kling, guidata da 20 anni di esperienza VFX. Workflow ibrido AI + tradizionale.'
+    : 'AI video production in Italy. Video generation with Runway, Veo and Kling, guided by 20 years of VFX experience. Hybrid AI + traditional workflow.';
+
+  return {
+    title,
+    description,
     alternates: getPageAlternates('/ai-video', locale),
-    openGraph: getPageOpenGraph('/ai-video', locale),
-  } : {
-    title: 'AI Video Production Italy | Piero Perilli',
-    description: 'AI video production in Italy. Video generation with Runway, Veo and Kling, guided by 20 years of VFX experience. Hybrid AI + traditional workflow.',
-    alternates: getPageAlternates('/ai-video', locale),
-    openGraph: getPageOpenGraph('/ai-video', locale),
+    openGraph: {
+      ...getPageOpenGraph('/ai-video', locale),
+      title,
+      description,
+    },
+    twitter: getPageTwitter(title, description),
   };
 }
 

@@ -1,21 +1,29 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import { ServiceSchema, BreadcrumbSchema, FAQSchema, SpeakableSchema } from '@/components/seo/SchemaMarkup';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { serviceFAQs } from '@/data/faqs';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  return locale === 'it' ? {
-    title: 'Post Produzione Video Roma | Piero Perilli',
-    description: 'Post-produzione video a Roma. Montaggio, color grading certificato DaVinci Resolve e finishing per cinema, TV, documentari e spot.',
+  const isIt = locale === 'it';
+  const title = isIt
+    ? 'Post Produzione Video Roma | Piero Perilli'
+    : 'Video Post Production Rome Italy | Piero Perilli';
+  const description = isIt
+    ? 'Post-produzione video a Roma. Montaggio, color grading certificato DaVinci Resolve e finishing per cinema, TV, documentari e spot.'
+    : 'Professional video post-production in Rome. Editing, DaVinci Resolve certified color grading and finishing for cinema, TV, documentaries and commercials.';
+
+  return {
+    title,
+    description,
     alternates: getPageAlternates('/post-produzione', locale),
-    openGraph: getPageOpenGraph('/post-produzione', locale),
-  } : {
-    title: 'Video Post Production Rome Italy | Piero Perilli',
-    description: 'Professional video post-production in Rome. Editing, DaVinci Resolve certified color grading and finishing for cinema, TV, documentaries and commercials.',
-    alternates: getPageAlternates('/post-produzione', locale),
-    openGraph: getPageOpenGraph('/post-produzione', locale),
+    openGraph: {
+      ...getPageOpenGraph('/post-produzione', locale),
+      title,
+      description,
+    },
+    twitter: getPageTwitter(title, description),
   };
 }
 

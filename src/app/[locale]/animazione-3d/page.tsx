@@ -1,21 +1,29 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import { ServiceSchema, BreadcrumbSchema, FAQSchema, SpeakableSchema } from '@/components/seo/SchemaMarkup';
-import { getPageAlternates, getPageOpenGraph } from '@/lib/seo';
+import { getPageAlternates, getPageOpenGraph, getPageTwitter } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { serviceFAQs } from '@/data/faqs';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  return locale === 'it' ? {
-    title: 'Animazione 2D e 3D Roma | Piero Perilli',
-    description: 'Animazione 2D e 3D professionale a Roma. Video prodotto 3D, character animation, simulazioni particellari e ambienti digitali per cinema e advertising.',
+  const isIt = locale === 'it';
+  const title = isIt
+    ? 'Animazione 2D e 3D Roma | Piero Perilli'
+    : '2D and 3D Animation Rome Italy | Piero Perilli';
+  const description = isIt
+    ? 'Animazione 2D e 3D professionale a Roma. Video prodotto 3D, character animation, simulazioni particellari e ambienti digitali per cinema e advertising.'
+    : 'Professional 2D and 3D animation in Rome. 3D product video, character animation, particle simulations and digital environments for cinema and advertising.';
+
+  return {
+    title,
+    description,
     alternates: getPageAlternates('/animazione-3d', locale),
-    openGraph: getPageOpenGraph('/animazione-3d', locale),
-  } : {
-    title: '2D and 3D Animation Rome Italy | Piero Perilli',
-    description: 'Professional 2D and 3D animation in Rome. 3D product video, character animation, particle simulations and digital environments for cinema and advertising.',
-    alternates: getPageAlternates('/animazione-3d', locale),
-    openGraph: getPageOpenGraph('/animazione-3d', locale),
+    openGraph: {
+      ...getPageOpenGraph('/animazione-3d', locale),
+      title,
+      description,
+    },
+    twitter: getPageTwitter(title, description),
   };
 }
 
