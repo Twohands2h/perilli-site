@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl';
 import Link from 'next/link';
 import Image from 'next/image';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
+import LazyAutoplayVideo from '@/components/LazyAutoplayVideo';
 
 const services = [
   {
@@ -60,7 +61,8 @@ const services = [
     ctaEn: 'Discover AI Video',
     href: { it: '/ai-video', en: '/en/ai-video' },
     image: '',
-    video: '/videos/ai-video-showreel.mp4',
+    video: '/videos/showreel-ai.mp4',
+    videoPoster: '/images/ai-video/showreel-ai-poster.webp',
   },
 ];
 
@@ -121,12 +123,11 @@ export default function ServicesSection() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     ) : service.video ? (
-                      <video
-                        autoPlay muted loop playsInline preload="metadata"
+                      <LazyAutoplayVideo
+                        src={service.video}
+                        poster={service.videoPoster}
                         className="absolute inset-0 w-full h-full object-cover"
-                      >
-                        <source src={service.video} type="video/mp4" />
-                      </video>
+                      />
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a2e] to-[#0d0d1a] flex items-center justify-center">
                         <div className="text-center">

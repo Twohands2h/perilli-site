@@ -16,6 +16,15 @@ const SHOWREELS: Reel[] = [
   { id: '3d', labelIt: 'Animazione 2D & 3D', labelEn: '2D & 3D Animation', youtubeId: 'ogr_oPb4drE' },
 ];
 
+// Video di sfondo della hero: il poster (frame a 0,5 s dello stesso video) è visibile subito;
+// il video viene richiesto solo dopo il caricamento critico della pagina (evento load,
+// con fallback) e parte da quel frame, così il passaggio poster → video è un raccordo.
+// Con prefers-reduced-motion resta il poster.
+const HERO_BG = '/videos/hero-showreel-bg.mp4';
+const HERO_BG_POSTER = '/images/hero-showreel-bg-poster.webp';
+const HERO_BG_START = 0.5; // secondi: stesso frame del poster (il video apre da nero)
+const HERO_BG_FALLBACK_MS = 3000; // se l'evento load tarda, il video parte comunque
+
 // MP4 in play all'apertura; se il browser blocca l'audio, riparte senza audio (i controlli restano).
 function Mp4Reel({ reel }: { reel: Reel }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -45,20 +54,57 @@ export default function HeroSection() {
 
   const openReel = (reel: Reel) => { setActiveReel(reel); setShowModal(true); };
 
+  const bgRef = useRef<HTMLVideoElement>(null);
+  const [bgSrc, setBgSrc] = useState<string>();
+
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      setBgSrc(HERO_BG);
+    };
+    if (document.readyState === 'complete') {
+      start();
+      return;
+    }
+    window.addEventListener('load', start, { once: true });
+    const fallback = window.setTimeout(start, HERO_BG_FALLBACK_MS);
+    return () => {
+      window.removeEventListener('load', start);
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  useEffect(() => {
+    const v = bgRef.current;
+    if (!bgSrc || !v) return;
+    v.muted = true;
+    const play = () => {
+      try { v.currentTime = HERO_BG_START; } catch { /* seek non disponibile: parte da 0 */ }
+      v.play().catch(() => {});
+    };
+    if (v.readyState >= 1) play();
+    else v.addEventListener('loadedmetadata', play, { once: true });
+    return () => v.removeEventListener('loadedmetadata', play);
+  }, [bgSrc]);
+
   return (
     <>
       <section className="relative min-h-[85vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 scale-[1.2]">
           <video
-            autoPlay
+            ref={bgRef}
+            src={bgSrc}
+            poster={HERO_BG_POSTER}
             muted
             loop
             playsInline
+            preload={bgSrc ? 'auto' : 'none'}
             className="absolute inset-0 w-full h-full object-cover"
             aria-hidden="true"
-          >
-            <source src="/videos/hero-showreel-bg.mp4" type="video/mp4" />
-          </video>
+          />
         </div>
         <div className="absolute inset-0 bg-background/65" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background" />

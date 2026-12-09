@@ -169,7 +169,7 @@ export default function ServicePageTemplate({
       {/* === HERO — mobile: pt-24 pb-8, md: pt-40 pb-20 === */}
       <section className="pt-8 pb-8 md:pt-12 lg:pt-16 md:pb-12 lg:pb-20">
         <div className="section-container">
-          <AnimateOnScroll>
+          <AnimateOnScroll eager>
             <h1
               className="font-bold text-text-primary mb-4 md:mb-5 max-w-4xl"
               style={{ fontSize: 'clamp(1.75rem, 5vw, 4rem)', lineHeight: '1.08', letterSpacing: '-0.025em' }}
@@ -177,7 +177,7 @@ export default function ServicePageTemplate({
               {h1}
             </h1>
           </AnimateOnScroll>
-          <AnimateOnScroll delay={80}>
+          <AnimateOnScroll eager delay={80}>
             <p className="text-text-secondary text-sm md:text-base lg:text-lg leading-relaxed max-w-2xl">
               {heroSubtitle}
             </p>
@@ -188,7 +188,7 @@ export default function ServicePageTemplate({
       {/* === INTRO — mobile: single col, md: 2 cols === */}
       <section className="py-10 md:py-16 lg:py-20 border-t border-border">
         <div className="section-container">
-          <AnimateOnScroll>
+          <AnimateOnScroll eager>
             <div className={`grid grid-cols-1 ${(introImage || introVideo) ? 'md:grid-cols-2' : ''} gap-8 md:gap-12 lg:gap-16 items-center`}>
               <div>
                 <p className="section-title">{sectionLabel}</p>

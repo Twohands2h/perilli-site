@@ -331,7 +331,7 @@ export default function CaseStudyView({
             {/* Header */}
             <section className="pt-8 pb-6 md:pt-12 md:pb-8 lg:pt-16 lg:pb-12">
                 <div className="section-container">
-                    <AnimateOnScroll>
+                    <AnimateOnScroll eager>
                         <div className="flex items-baseline gap-4 mb-4">
                             <span className="text-xs font-semibold uppercase tracking-wider text-accent">{catLabel}</span>
                             <span className="text-xs text-text-muted">{isIt ? project.client : (project.clientEn ?? project.client)} — {project.year}</span>
@@ -349,7 +349,7 @@ export default function CaseStudyView({
             {/* Hero image */}
             <section className="pb-6 md:pb-10 lg:pb-14">
                 <div className="section-container">
-                    <AnimateOnScroll>
+                    <AnimateOnScroll eager>
                         <div className="relative aspect-video rounded-lg overflow-hidden bg-surface">
                             <Image src={project.heroImage} alt={(isIt ? project.heroAlt?.it : project.heroAlt?.en) || title} fill className="object-cover" sizes="100vw" priority />
                         </div>

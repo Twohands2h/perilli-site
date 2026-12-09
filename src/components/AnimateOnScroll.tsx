@@ -7,6 +7,9 @@ interface AnimateOnScrollProps {
   className?: string;
   delay?: number;
   direction?: 'up' | 'left' | 'right' | 'none';
+  // Contenuto above the fold (H1, hero): visibile già nell'HTML iniziale,
+  // senza opacity-0, senza translate e senza IntersectionObserver.
+  eager?: boolean;
 }
 
 export default function AnimateOnScroll({
@@ -14,11 +17,13 @@ export default function AnimateOnScroll({
   className = '',
   delay = 0,
   direction = 'up',
+  eager = false,
 }: AnimateOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(eager);
 
   useEffect(() => {
+    if (eager) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -31,7 +36,7 @@ export default function AnimateOnScroll({
 
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
 
   const transforms = {
     up: 'translate-y-8',
