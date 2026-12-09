@@ -53,12 +53,12 @@ export async function generateMetadata({
         : 'VFX, motion graphics, color grading and video post-production in Rome. 20+ years of visual craftsmanship.',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: '/images/og-piero-perilli-2026.jpg',
           width: 1200,
           height: 630,
           alt: isIt
-            ? 'Piero Perilli — VFX Artist e Artigiano Digitale, Roma'
-            : 'Piero Perilli — VFX Artist and Digital Craftsman, Rome',
+            ? 'Piero Perilli — VFX, Motion Graphics, 3D, Post Produzione e AI Video'
+            : 'Piero Perilli — VFX, Motion Graphics, 3D, Post Production and AI Video',
         },
       ],
     },
@@ -70,7 +70,7 @@ export async function generateMetadata({
       description: isIt
         ? 'Artigiano digitale con 20+ anni di esperienza. VFX, motion graphics, color grading per cinema e advertising.'
         : 'Digital craftsman with 20+ years of experience. VFX, motion graphics, color grading for cinema and advertising.',
-      images: ['/images/og-image.jpg'],
+      images: ['/images/og-piero-perilli-2026.jpg'],
     },
     robots: {
       index: true,

@@ -56,12 +56,12 @@ export function getPageOpenGraph(itPath: string, locale: string) {
       : 'Piero Perilli — Digital Artisan',
     images: [
       {
-        url: `${BASE_URL}/images/og-image.jpg`,
+        url: `${BASE_URL}/images/og-piero-perilli-2026.jpg`,
         width: 1200,
         height: 630,
         alt: isIt
-          ? 'Piero Perilli — VFX Artist e Artigiano Digitale, Roma'
-          : 'Piero Perilli — VFX Artist and Digital Craftsman, Rome',
+          ? 'Piero Perilli — VFX, Motion Graphics, 3D, Post Produzione e AI Video'
+          : 'Piero Perilli — VFX, Motion Graphics, 3D, Post Production and AI Video',
       },
     ],
   };
@@ -74,7 +74,7 @@ export function getPageOpenGraph(itPath: string, locale: string) {
 export function getPageTwitter(
   title: string,
   description: string,
-  image = '/images/og-image.jpg'
+  image = '/images/og-piero-perilli-2026.jpg'
 ) {
   const imageUrl = image.startsWith('http')
     ? image
