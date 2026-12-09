@@ -7,6 +7,9 @@ interface LazyAutoplayVideoProps {
   poster?: string;
   className?: string;
   rootMargin?: string;
+  // true = parte anche con prefers-reduced-motion (comportamento dei loop dei case study,
+  // che prima di v0.9.57 erano <video autoPlay> semplici). Default: rispetta la preferenza.
+  ignoreReducedMotion?: boolean;
 }
 
 // Video muto in loop che parte da solo, ma viene richiesto solo quando sta per entrare
@@ -17,6 +20,7 @@ export default function LazyAutoplayVideo({
   poster,
   className = '',
   rootMargin = '800px 0px',
+  ignoreReducedMotion = false,
 }: LazyAutoplayVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
@@ -24,7 +28,7 @@ export default function LazyAutoplayVideo({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!ignoreReducedMotion && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) {
       setActive(true);
       return;
@@ -40,7 +44,7 @@ export default function LazyAutoplayVideo({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [rootMargin]);
+  }, [rootMargin, ignoreReducedMotion]);
 
   useEffect(() => {
     const v = ref.current;

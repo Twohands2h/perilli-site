@@ -9,6 +9,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { VideoObjectSchema, BreadcrumbSchema } from '@/components/seo/SchemaMarkup';
 import SafeImage from '@/components/SafeImage';
 import VideoThumbnail from '@/components/VideoThumbnail';
+import LazyAutoplayVideo from '@/components/LazyAutoplayVideo';
 import type { Project, ContentBlock } from '@/data/projects';
 
 /* ───────── Lightbox ───────── */
@@ -156,7 +157,8 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
         case 'gallery': {
             const cols = block.columns || 2;
             const colClass = cols === 4 ? 'md:grid-cols-4' : cols === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
-            const sizeHint = cols === 4 ? '(max-width: 768px) 50vw, 25vw' : cols === 3 ? '(max-width: 768px) 100vw, 33vw' : '(max-width: 768px) 100vw, 50vw';
+            // Sotto i 768px la griglia è sempre a 2 colonne (grid-cols-2): le immagini sono larghe circa metà schermo.
+            const sizeHint = cols === 4 ? '(max-width: 768px) 50vw, 25vw' : cols === 3 ? '(max-width: 768px) 50vw, 33vw' : '50vw';
             return (
                 <div className="section-container">
                     <div className={`grid grid-cols-2 ${colClass} gap-3 md:gap-4`}>
@@ -238,9 +240,7 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
                     <div className={`grid grid-cols-1 md:grid-cols-${block.columns || 2} gap-4 md:gap-6`}>
                         {(block.videos as { url: string; title?: string }[])?.map((v: { url: string; title?: string }, vi: number) => (
                             <div key={vi} className="relative aspect-video rounded-lg overflow-hidden bg-black">
-                                <video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover">
-                                    <source src={v.url} type="video/mp4" />
-                                </video>
+                                <LazyAutoplayVideo src={v.url} className="w-full h-full object-cover" ignoreReducedMotion />
                             </div>
                         ))}
                     </div>
@@ -251,9 +251,7 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
                 <div className="section-container">
                     {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
-                        <video autoPlay muted loop playsInline preload="metadata" poster={block.poster} className="w-full h-full object-cover">
-                            <source src={block.url} type="video/mp4" />
-                        </video>
+                        <LazyAutoplayVideo src={block.url} poster={block.poster} className="w-full h-full object-cover" ignoreReducedMotion />
                     </div>
                 </div>
             );
