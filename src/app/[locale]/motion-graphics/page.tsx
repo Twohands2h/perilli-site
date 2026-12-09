@@ -9,7 +9,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const isIt = locale === 'it';
   const title = isIt
     ? 'Motion Graphics Roma | Piero Perilli'
-    : 'Motion Graphics Rome Italy | Piero Perilli';
+    : 'Motion Graphics in Rome, Italy | Piero Perilli';
   const description = isIt
     ? 'Motion graphics professionali a Roma per spot, campagne advertising e contenuti digitali. Animazione 2D/3D, titoli e visual storytelling.'
     : 'Professional motion graphics in Rome for commercials, title sequences and advertising campaigns. 2D/3D animation, infographics and visual storytelling.';
@@ -108,26 +108,26 @@ const contentEN = {
   h1: 'Motion Graphics for Brands, Commercials and Campaigns — Rome',
   heroSubtitle: 'Dynamic graphic animations for brands, commercials and digital content.',
 
-  introTitle: 'Graphics in Motion that Give Voice to Your Brand.',
+  introTitle: 'Motion Graphics That Give Your Brand a Voice.',
   introText: `<p>My job is to capture attention and transform complex messages into clear, engaging animated stories. I help agencies and brands communicate with impact through 2D and 3D animations for commercials, social media campaigns and digital content, bringing ideas, data and visual identities to life.</p>
 <p>A concrete example? The <a href="/en/portfolio/ipotesi-metaverso" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">Ipotesi Metaverso</a> project — immersive particle environments created for a contemporary art exhibition.</p>
-<p>Every project starts from understanding the goal. Who will see this animation? What should they understand? What should they feel? From there we build the visual concept, define the style, animate. Not the other way around.</p>`,
+<p>Every project starts from understanding the goal. Who will see this animation? What should they understand? What should they feel? From there, I build the visual concept, define the style and animate. Not the other way around.</p>`,
   introImage: '/images/services/motion-graphics-mostra-ipotesi-metaverso-roma.webp',
   introImageAlt: 'Motion graphics for the Ipotesi Metaverso exhibition — Piero Perilli Rome',
 
-  servicesTitle: 'My solutions for your communication',
+  servicesTitle: 'Motion graphics for brands and campaigns',
   services: [
     {
       name: 'Animations',
       tag: '2D, 3D & Particle',
-      description: `<p>I bring your ideas to life through a wide range of animation styles, creating visual compositions integrating particle effects and graphics in motion. My goal is to choose the perfect visual language to communicate your message with energy and impact.</p>`,
+      description: `<p>I bring your ideas to life through a wide range of animation styles, creating visual compositions that combine particle effects and motion graphics. My goal is to choose the perfect visual language to communicate your message with energy and impact.</p>`,
       image: '/images/services/animazione-particellare-motion-graphics-eventi-roma.webp',
       imageAlt: 'Particle animation and motion graphics for events',
     },
     {
       name: 'Animated Infographics',
       tag: 'Data Visualization',
-      description: `<p>I transform complex data and statistics into dynamic, easy-to-understand visual content. I design animated infographics for presentations, social media and corporate — making numbers interesting and comprehensible.</p>`,
+      description: `<p>I transform complex data and statistics into dynamic, easy-to-understand visual content. I design animated infographics for presentations, social media and corporate communications — making numbers interesting and comprehensible.</p>`,
     },
     {
       name: 'Titles & Opening Sequences',
@@ -151,7 +151,7 @@ const contentEN = {
     {
       number: '1',
       title: 'Direct Collaboration.',
-      text: "You'll work directly with me, from initial briefing to delivery. Ensuring fluid communication and total adherence to your creative vision and business objectives.",
+      text: "You'll work directly with me, from the initial briefing to final delivery, ensuring clear communication and close alignment with your creative vision and business objectives.",
     },
     {
       number: '2',
@@ -174,8 +174,8 @@ const contentEN = {
     { title: 'Babingtons 125th Anniversary — animated illustrations for the Piazza di Spagna tea room', link: '/en/portfolio/babingtons' },
     { title: '📖 Read: Motion graphics for institutional commercials', link: '/en/blog/motion-graphics-institutional-spots-line-animation-2d' },
   ],
-  ctaTitle: 'Ready to give voice',
-  ctaSubtitle: 'to your design?',
+  ctaTitle: 'Ready to put your brand',
+  ctaSubtitle: 'in motion?',
   ctaText: "Whether you're an agency looking for a reliable partner or a company wanting to enhance your marketing, tell me about your project and let's find the perfect visual solution together.",
 };
 

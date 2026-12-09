@@ -9,7 +9,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const isIt = locale === 'it';
   const title = isIt
     ? 'Post Produzione Video Roma | Piero Perilli'
-    : 'Video Post Production Rome Italy | Piero Perilli';
+    : 'Video Post-Production in Rome, Italy | Piero Perilli';
   const description = isIt
     ? 'Post-produzione video a Roma. Montaggio, color grading certificato DaVinci Resolve e finishing per cinema, TV, documentari e spot.'
     : 'Professional video post-production in Rome. Editing, DaVinci Resolve certified color grading and finishing for cinema, TV, documentaries and commercials.';
@@ -109,7 +109,7 @@ const contentEN = {
   introText: `<p>Post-production is where the vision takes its final form. My job is to transform raw footage into a coherent, moving narrative, shaping the rhythm through editing and defining the atmosphere with color.</p>
 <p>This is where the story finds its final voice.</p>
 <p>I don't just manage one piece of the process — I manage the entire pipeline. Editing, color grading and finishing in a single workflow means creative decisions don't get lost in handoffs. If grading reveals that a scene works better with a different cut, I change it immediately. I don't wait for someone else to notice.</p>
-<p>When a project requires <a href="/en/vfx" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">visual effects</a> or <a href="/en/motion-graphics" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">motion graphics</a>, I don't need to coordinate with others — I deliver them myself, in the same workflow.</p>`,
+<p>When a project requires <a href="/en/vfx" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">visual effects</a> or <a href="/en/motion-graphics" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">motion graphics</a>, I don't need to coordinate separate handoffs — I handle them within the same workflow.</p>`,
   introImage: '/images/services/post-produzione-video-musicale-color-grading-roma.webp',
   introImageAlt: 'Professional video post-production Rome — editing and color grading',
 
@@ -126,7 +126,7 @@ const contentEN = {
     {
       name: 'Color Correction & Color Grading',
       tag: "Defining the Image's Soul",
-      description: `<p>Color is emotion. I define your project's visual look to create unique atmospheres for films, documentaries and commercials, strengthening the narrative. My work starts from technical correction to ensure image coherence and cleanliness, then moves to creating a chromatic style that serves the story and enhances the cinematography.</p>
+      description: `<p>Color is emotion. I define your project's visual look to create unique atmospheres for films, documentaries and commercials, strengthening the narrative. My work starts with technical correction to ensure image coherence and cleanliness, then moves to creating a chromatic style that serves the story and enhances the cinematography.</p>
 <p>My process begins with dialogue with the director or DP: together we understand the project's emotional direction, create references, then I develop the look that becomes the film's visual signature. I work with LOG footage from all major cinema cameras — ARRI, RED, Sony Venice, Blackmagic — and manage HDR workflows when required.</p>`,
     },
     {

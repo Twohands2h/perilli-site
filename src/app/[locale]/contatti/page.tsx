@@ -36,16 +36,24 @@ export default function ContattiPage() {
         return;
       } else {
         // Fallback: open mailto then redirect
-        const subject = encodeURIComponent(`Nuovo contatto da ${formData.name}`);
-        const body = encodeURIComponent(`Nome: ${formData.name}\nEmail: ${formData.email}\nProgetto: ${formData.projectType || 'Non specificato'}\n\n${formData.message}`);
+        const subject = encodeURIComponent(isIt
+          ? `Nuovo contatto da ${formData.name}`
+          : `New enquiry from ${formData.name}`);
+        const body = encodeURIComponent(isIt
+          ? `Nome: ${formData.name}\nEmail: ${formData.email}\nProgetto: ${formData.projectType || 'Non specificato'}\n\n${formData.message}`
+          : `Name: ${formData.name}\nEmail: ${formData.email}\nProject: ${formData.projectType || 'Not specified'}\n\n${formData.message}`);
         window.open(`mailto:info@pieroperilli.com?subject=${subject}&body=${body}`, '_self');
         router.push(isIt ? '/grazie' : '/en/thank-you');
         return;
       }
     } catch {
       // Fallback: open mailto then redirect
-      const subject = encodeURIComponent(`Nuovo contatto da ${formData.name}`);
-      const body = encodeURIComponent(`Nome: ${formData.name}\nEmail: ${formData.email}\nProgetto: ${formData.projectType || 'Non specificato'}\n\n${formData.message}`);
+      const subject = encodeURIComponent(isIt
+        ? `Nuovo contatto da ${formData.name}`
+        : `New enquiry from ${formData.name}`);
+      const body = encodeURIComponent(isIt
+        ? `Nome: ${formData.name}\nEmail: ${formData.email}\nProgetto: ${formData.projectType || 'Non specificato'}\n\n${formData.message}`
+        : `Name: ${formData.name}\nEmail: ${formData.email}\nProject: ${formData.projectType || 'Not specified'}\n\n${formData.message}`);
       window.open(`mailto:info@pieroperilli.com?subject=${subject}&body=${body}`, '_self');
       router.push(isIt ? '/grazie' : '/en/thank-you');
       return;
@@ -77,7 +85,7 @@ export default function ContattiPage() {
                   {isIt ? 'Messaggio inviato!' : 'Message sent!'}
                 </p>
                 <p className="text-text-secondary text-sm">
-                  {isIt ? 'Rispondo personalmente entro 24 ore.' : 'I personally reply within 24 hours.'}
+                  {isIt ? 'Rispondo personalmente entro 24 ore.' : 'I\'ll reply personally within 24 hours.'}
                 </p>
               </div>
             ) : (
@@ -163,7 +171,7 @@ export default function ContattiPage() {
                 {status === 'error' && (
                   <div className="flex items-center gap-2 text-sm text-error">
                     <AlertCircle size={14} />
-                    {isIt ? 'Errore nell\'invio. Riprova o scrivi a info@pieroperilli.com' : 'Send error. Try again or write to info@pieroperilli.com'}
+                    {isIt ? 'Errore nell\'invio. Riprova o scrivi a info@pieroperilli.com' : 'Something went wrong. Try again or email info@pieroperilli.com'}
                   </div>
                 )}
 
@@ -201,7 +209,7 @@ export default function ContattiPage() {
                       {isIt ? 'Prenota una call' : 'Book a call'}
                     </p>
                     <p className="text-xs text-text-muted">
-                      {isIt ? '30 minuti, gratuita' : '30 minutes, free'}
+                      {isIt ? '30 minuti, gratuita' : '30-minute call, free'}
                     </p>
                   </div>
                 </a>

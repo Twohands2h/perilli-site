@@ -9,7 +9,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const isIt = locale === 'it';
   const title = isIt
     ? 'AI Video Production Italia | Piero Perilli'
-    : 'AI Video Production Italy | Piero Perilli';
+    : 'AI Video Production in Italy | Piero Perilli';
   const description = isIt
     ? 'AI video production in Italia. Generazione video con Runway, Veo e Kling, guidata da 20 anni di esperienza VFX. Workflow ibrido AI + tradizionale.'
     : 'AI video production in Italy. Video generation with Runway, Veo and Kling, guided by 20 years of VFX experience. Hybrid AI + traditional workflow.';
@@ -158,12 +158,12 @@ const contentIT = {
 const contentEN = {
   sectionLabel: 'AI VIDEO',
   h1: 'AI Video Production in Rome — Artificial Intelligence Guided by 20 Years of Experience',
-  heroSubtitle: 'Artificial intelligence guided by 20 years of artisan eye.',
+  heroSubtitle: 'Artificial intelligence guided by 20 years of visual craft.',
 
   introTitle: "AI Doesn't Replace Experience. It Multiplies It.",
   introText: `<p>Anyone can generate a video with AI. Few know when the result is good enough, when manual work is needed and how to combine both. This is the difference between an "AI-generated video" and a professional video that uses AI as a tool.</p>
 <p>I integrate Runway, Veo, Kling, Seedance 2.5 and AI video generation tools into my <a href="/en/vfx" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">VFX</a> and <a href="/en/post-production" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">post-production</a> workflow — the same workflow I've used on films and commercials for twenty years. AI produces the raw material, experience transforms it into a result that actually works.</p>
-<p>My advantage is context. Twenty years of post-production mean knowing how a final image should look, which artifacts are acceptable and which aren't, how to integrate AI output with real footage, how to maintain visual coherence between generated shots. This know-how can't be improvised.</p>`,
+<p>My advantage is context. Twenty years in post-production means knowing how a final image should look, which artifacts are acceptable and which aren't, how to integrate AI output with real footage, how to maintain visual coherence between generated shots. This know-how can't be improvised.</p>`,
   introImage: '/images/services/ai-video-production-workflow-professionale-roma.jpg',
   introImageAlt: 'AI video production — professional workflow with artificial intelligence, Rome Italy',
   introVideo: '/videos/showreel-ai.mp4',
@@ -189,7 +189,7 @@ const contentEN = {
     {
       name: 'AI Commercial Content',
       tag: 'Brand & Advertising',
-      description: `<p>For brands wanting impactful video content on contained budgets, AI offers possibilities that a year ago required sets, crew and shooting days. The result is professional because the process is — it's not an "AI-generated video," it's a professionally produced video that uses AI as one of many tools.</p>`,
+      description: `<p>For brands and agencies, AI can open visual possibilities that would otherwise require very different production setups. The goal is not to replace traditional production for the sake of cost, but to choose the right method for each shot. The result is professional because the process is — it's not an "AI-generated video," it's a professionally produced video that uses AI as one of many tools.</p>`,
     },
     {
       name: 'AI Short Films & Series',
@@ -207,13 +207,13 @@ const contentEN = {
     },
     {
       number: '2',
-      title: 'Post-producing AI Output.',
+      title: 'Finishing AI Output.',
       text: "Raw AI output is the starting point, not the finished product. Color grading, stabilization, artifact correction, compositing with real elements, sound design — everything goes through the same artisan process I apply to any project.",
     },
     {
       number: '3',
       title: 'Narrative Coherence.',
-      text: "A video sequence isn't a sum of beautiful clips — it's a story. Maintaining style, lighting, color and rhythm coherence between AI-generated shots requires the same competence needed in traditional editing. Perhaps more.",
+      text: "A video sequence isn't a sum of beautiful clips — it's a story. Maintaining style, lighting, color and rhythm coherence between AI-generated shots requires the same skills needed in traditional editing. Perhaps more.",
     },
   ],
 
@@ -241,7 +241,7 @@ const contentEN = {
 
   breakdown: {
     title: 'Breakdown',
-    text: 'What was there, what was generated, what was composited. The part you do not usually see is the part that decides whether a shot holds inside a cut.',
+    text: 'What was there, what was generated, what was composited. The part you do not usually see is often what decides whether a shot actually works in the edit.',
     video: '/videos/breakdown-ai.mp4',
     poster: '/images/ai-video/breakdown-ai-poster.webp',
   },

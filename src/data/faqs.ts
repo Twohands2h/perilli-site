@@ -36,7 +36,7 @@ export const serviceFAQs: Record<string, Record<'it' | 'en', FAQ[]>> = {
     en: [
       {
         question: 'How much does a VFX artist cost in Rome, Italy?',
-        answer: 'Cost depends entirely on the type of work. A simple clean-up or object removal can start from €300-500 per shot, a compositing with green screen and tracking ranges between €800 and €2,500 depending on complexity, while articulated sequences with set extension and CGI integration can require €3,000-15,000 or more. I always provide a detailed free quote after reviewing footage and brief.',
+        answer: 'Cost depends entirely on the type of work. A simple clean-up or object removal can start from €300-500 per shot, green-screen compositing with tracking ranges between €800 and €2,500 depending on complexity, while complex sequences with set extension and CGI integration can require €3,000-15,000 or more. I always provide a detailed free quote after reviewing the footage and brief.',
       },
       {
         question: 'What is the difference between VFX and CGI?',
@@ -168,12 +168,12 @@ export const serviceFAQs: Record<string, Record<'it' | 'en', FAQ[]>> = {
         answer: 'Video post-production includes everything after filming: editing, color grading, sound design, visual effects, titling, conforming and mastering. In my integrated workflow I handle all these phases in a single pipeline, without handoffs between different professionals. This reduces time and costs while maintaining creative coherence.',
       },
       {
-        question: 'How much does commercial spot post-production cost?',
-        answer: 'Complete post-production for a commercial spot starts from €1,500, including editing, color grading and mastering in required formats. Standalone color grading for a spot ranges from €800 to €1,200. Short films start from €3,000, feature films require dedicated analysis — cost depends on genre, scene count and required look. Day rates are also available.',
+        question: 'How much does commercial post-production cost?',
+        answer: 'Complete post-production for a commercial starts from €1,500, including editing, color grading and mastering in required formats. Standalone color grading for a spot ranges from €800 to €1,200. Short films start from €3,000, feature films require dedicated analysis — cost depends on genre, scene count and required look. Day rates are also available.',
       },
       {
         question: 'How long does post-production take for a video project?',
-        answer: 'A commercial spot requires 1-2 weeks of post-production, a short film 3-6 weeks, a documentary 6-10 weeks. Actual time depends on footage quality, number of versions required and color grading complexity. I work with festival, broadcast and advertising campaign deadlines, planning the pipeline to meet them.',
+        answer: 'A commercial requires 1-2 weeks of post-production, a short film 3-6 weeks, a documentary 6-10 weeks. Actual time depends on footage quality, number of versions required and color grading complexity. I work with festival, broadcast and advertising campaign deadlines, planning the pipeline to meet them.',
       },
       {
         question: 'Are you DaVinci Resolve certified for color grading?',
@@ -181,11 +181,11 @@ export const serviceFAQs: Record<string, Record<'it' | 'en', FAQ[]>> = {
       },
       {
         question: 'Why choose an integrated workflow instead of separate specialists?',
-        answer: 'With separate specialists, the project passes from hand to hand: editor to colorist, colorist to VFX artist, VFX artist back to editor for corrections. Each handoff adds time, costs and error risk. With my integrated workflow, I manage everything in a single pipeline — from editing to final master. The result is more coherent, faster and more cost-effective.',
+        answer: 'With separate specialists, the project moves from one specialist to another: editor to colorist, colorist to VFX artist, VFX artist back to editor for corrections. Each handoff adds time, cost and the risk of errors. With my integrated workflow, I manage everything in a single pipeline — from editing to final master. The result is more coherent, faster and more cost-effective.',
       },
       {
         question: 'What formats and resolutions do you work with?',
-        answer: 'I work with all professional formats: 4K, 6K, 8K, RAW (RED, ARRI, Blackmagic), ProRes, H.265. I deliver in distribution-required formats: DCP for cinema, broadcast spec for TV, optimized codecs for web and social. I also handle HDR mastering with DaVinci Resolve.',
+        answer: 'I work with all professional formats: 4K, 6K, 8K, RAW (RED, ARRI, Blackmagic), ProRes, H.265. I deliver in distribution-required formats: DCP for cinema, broadcast specifications for TV, optimized codecs for web and social. I also handle HDR mastering with DaVinci Resolve.',
       },
     ],
   },
@@ -220,15 +220,15 @@ export const serviceFAQs: Record<string, Record<'it' | 'en', FAQ[]>> = {
       },
       {
         question: 'Can AI replace traditional video production?',
-        answer: 'No, not completely — at least not today. AI generates increasingly good clips but has limitations: shot-to-shot consistency, precise motion control, human detail quality. The real advantage is in hybrid workflows: AI accelerates certain phases and opens new creative possibilities, but expertise and experience are needed to direct the output. Without a professional eye, AI output remains amateur.',
+        answer: 'No, not completely — at least not today. AI generates increasingly good clips but has limitations: shot-to-shot consistency, precise motion control, human detail quality. The real advantage is in hybrid workflows: AI accelerates certain phases and opens new creative possibilities, but expertise and experience are needed to direct the output. Without professional judgment and finishing, AI output rarely feels production-ready.',
       },
       {
         question: 'How much does an AI video production project cost?',
-        answer: 'A complete AI project with integrated VFX, professional post-production and mastering starts from €5,000. The price reflects the hybrid workflow — directed AI generation, output selection and iteration, compositing with real footage, color grading and finishing. It is not an "AI-generated video", it is a professionally produced video that uses AI as one of many tools. Larger projects with content series can exceed €15,000. Commissioned work for scripted and feature projects follows a different route: it starts with look development and representative shot tests, and the quote is built on shot count, complexity, pipeline and delivery requirements. It is not a list price.',
+        answer: 'A complete AI project with integrated VFX, professional post-production and mastering starts from €5,000. The price reflects the hybrid workflow — directed AI generation, output selection and iteration, compositing with real footage, color grading and finishing. It is not an "AI-generated video", it is a professionally produced video that uses AI as one of many tools. Larger multi-video projects or content series can exceed €15,000. Commissioned work for scripted and feature projects follows a different route: it starts with look development and representative shot tests, and the quote is built on shot count, complexity, pipeline and delivery requirements. There is no fixed rate card for this kind of work.',
       },
       {
         question: 'What AI tools do you use for video production?',
-        answer: 'My AI toolkit includes Runway for video generation and editing, Veo (Google) for high-quality video, Kling AI for animation and style consistency, and Midjourney for visual concepts and storyboards. I choose the tool based on the required output and integrate everything with After Effects, DaVinci Resolve and my traditional VFX workflow.',
+        answer: 'My AI toolkit includes Runway for video generation and editing, Veo (Google) for high-quality video, Kling for animation and style consistency, plus Seedance and ComfyUI, depending on the shot. I choose the tool based on the required output and integrate everything with After Effects, DaVinci Resolve and my traditional VFX workflow.',
       },
       {
         question: 'Can I use AI to create a short film or series?',

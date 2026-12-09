@@ -111,7 +111,7 @@ export default function Footer() {
               <li>
                 <span className="flex items-center gap-2 text-sm text-text-muted">
                   <MapPin size={14} className="shrink-0" />
-                  Roma, Italia
+                  {isIt ? 'Roma, Italia' : 'Rome, Italy'}
                 </span>
               </li>
             </ul>

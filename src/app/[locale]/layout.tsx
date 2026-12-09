@@ -30,10 +30,10 @@ export async function generateMetadata({
   return {
     title: isIt
       ? 'Piero Perilli | VFX Artist e Post Produzione Roma'
-      : 'Piero Perilli | VFX Artist & Post Production Rome',
+      : 'Piero Perilli | VFX Artist & Post-Production in Rome',
     description: isIt
       ? 'VFX, motion graphics, color grading e post-produzione video a Roma. Artigiano digitale con 20+ anni di esperienza per cinema e advertising.'
-      : 'VFX, motion graphics, color grading and video post-production in Rome. Digital craftsman with 20+ years of experience for film and advertising.',
+      : 'VFX, motion graphics, color grading and video post-production in Rome. Digital artisan with 20+ years of experience in film and advertising.',
     metadataBase: new URL('https://pieroperilli.com'),
     verification: {
       google: 'VTP3HuN2_S1wnwOPyS_RcthDI7UZXCcwuxjkMHk-Oc8',
@@ -47,7 +47,7 @@ export async function generateMetadata({
       siteName: isIt ? 'Piero Perilli — Artigiano Digitale' : 'Piero Perilli — Digital Artisan',
       title: isIt
         ? 'Piero Perilli | VFX Artist e Post Produzione Roma'
-        : 'Piero Perilli | VFX Artist & Post Production Rome',
+        : 'Piero Perilli | VFX Artist & Post-Production in Rome',
       description: isIt
         ? 'VFX, motion graphics, color grading e post-produzione video a Roma. 20+ anni di artigianato visivo.'
         : 'VFX, motion graphics, color grading and video post-production in Rome. 20+ years of visual craftsmanship.',
@@ -66,7 +66,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: isIt
         ? 'Piero Perilli | VFX Artist e Post Produzione Roma'
-        : 'Piero Perilli | VFX Artist & Post Production Rome',
+        : 'Piero Perilli | VFX Artist & Post-Production in Rome',
       description: isIt
         ? 'Artigiano digitale con 20+ anni di esperienza. VFX, motion graphics, color grading per cinema e advertising.'
         : 'Digital craftsman with 20+ years of experience. VFX, motion graphics, color grading for cinema and advertising.',

@@ -6,7 +6,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     const isIt = locale === 'it';
     const title = isIt
         ? 'Chi è Piero Perilli | Artigiano Digitale e VFX Artist Roma'
-        : 'About Piero Perilli | Digital Artisan & VFX Artist Rome';
+        : 'About Piero Perilli | Digital Artisan & VFX Artist in Rome';
     const description = isIt
         ? 'Da orologiaio a VFX artist: 20+ anni di post-produzione professionale a Roma. Effetti visivi, color grading e motion graphics per cinema e advertising.'
         : 'From watchmaker to VFX artist: 20+ years of professional post-production in Rome. Visual effects, color grading and motion graphics for film and ads.';

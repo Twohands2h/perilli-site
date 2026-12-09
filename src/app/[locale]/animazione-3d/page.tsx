@@ -9,7 +9,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const isIt = locale === 'it';
   const title = isIt
     ? 'Animazione 2D e 3D Roma | Piero Perilli'
-    : '2D and 3D Animation Rome Italy | Piero Perilli';
+    : '2D & 3D Animation in Rome, Italy | Piero Perilli';
   const description = isIt
     ? 'Animazione 2D e 3D professionale a Roma. Video prodotto 3D, character animation, simulazioni particellari e ambienti digitali per cinema e advertising.'
     : 'Professional 2D and 3D animation in Rome. 3D product video, character animation, particle simulations and digital environments for cinema and advertising.';
@@ -116,7 +116,7 @@ const contentEN = {
   introTitle: 'Stories that Come to Life.',
   introText: `<p>Animation is the art of creating the illusion of life. My job is to transform an idea, a product or a character into a story that moves and communicates, choosing the perfect style between the warmth of 2D and the depth of 3D.</p>
 <p>I've been working in 3D for over fifteen years, with an approach that always starts from the communication objective. Before opening any software, I understand what the animation needs to tell, who will see it and in what context. Then I choose the technique — photorealism, stylization, hybrid motion design — and execute it.</p>
-<p>My VFX artist background is a concrete advantage: I know how 3D integrates with real footage, understand compositing requirements and can manage the entire flow from modeling to final render.</p>`,
+<p>My background as a VFX artist is a concrete advantage: I know how 3D integrates with real footage, understand compositing requirements and can manage the entire flow from modeling to final render.</p>`,
   introImage: '/images/services/animazione-3d-spline-guerciotti-product-visualization.jpg',
   introImageAlt: '3D animation spline for Guerciotti — Piero Perilli Rome',
 
@@ -130,7 +130,7 @@ const contentEN = {
     {
       name: 'Product Visualization',
       tag: '3D Product Video',
-      description: `<p>I present your product in the most effective and captivating way. An example is the <a href="/en/portfolio/guerciotti-60-anni" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">Guerciotti 60 Anni</a> project, where I animated a carbon frame from spline to photorealistic render. I create photorealistic renders and 3D animations showing its design, features and functionality from every angle — ideal for commercials, marketing campaigns, e-commerce and product launches. Products are modeled from technical drawings or photos, textured with realistic materials, lit and animated to show every detail.</p>`,
+      description: `<p>I present your product in the most effective and captivating way. An example is the <a href="/en/portfolio/guerciotti-60-anni" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">Guerciotti 60 Anni</a> project, where I animated a carbon frame from spline to photorealistic render. I create photorealistic renders and 3D animations that show the product's design, features and functionality from every angle — ideal for commercials, marketing campaigns, e-commerce and product launches. Products are modeled from technical drawings or photos, textured with realistic materials, lit and animated to show every detail.</p>`,
       image: '/images/services/product-visualization-3d-simulazione-tyflow-guerciotti.jpg',
       imageAlt: '3D product visualization and tyFlow simulation for Guerciotti',
     },
@@ -166,7 +166,7 @@ const contentEN = {
     {
       number: '2',
       title: 'The Right Style for Every Story.',
-      text: "Every project has a different soul. My versatility allows me to range across styles and techniques to find the visual language best suited to tell your story in a unique, memorable way.",
+      text: "Every project has a different soul. My versatility allows me to work across different styles and techniques to find the visual language best suited to tell your story in a unique, memorable way.",
     },
     {
       number: '3',

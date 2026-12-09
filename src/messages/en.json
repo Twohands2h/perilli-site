@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Piero Perilli | VFX Artist & Video Post Production Rome, Italy | Visual Effects, Motion Graphics, AI",
-    "description": "VFX, motion graphics, color grading and video post-production in Rome, Italy. Piero Perilli: digital craftsman with 20+ years of experience for cinema, advertising and brands."
+    "description": "VFX, motion graphics, color grading and video post-production in Rome, Italy. Piero Perilli: digital artisan with 20+ years of experience in film, advertising and branded content."
   },
   "nav": {
     "home": "Home",
@@ -18,18 +18,18 @@
   "hero": {
     "headline": "20 years of visual craftsmanship.",
     "headlineAccent": "Supercharged by AI.",
-    "subtitle": "VFX, motion graphics, color grading and post-production. One single point of contact from concept to final master.",
+    "subtitle": "VFX, motion graphics, color grading and post-production. A single point of contact from concept to final master.",
     "cta": "See the work",
     "showreel": "Watch the showreel"
   },
   "pillars": {
     "sectionTitle": "My approach",
-    "pillar1Title": "The Craftsman",
+    "pillar1Title": "The Artisan",
     "pillar1Text": "20+ years of professional post-production. Films, commercials, top-tier brands. The precision of a watchmaker, applied to pixels.",
     "pillar2Title": "Integrated Workflow",
     "pillar2Text": "VFX, motion graphics, color grading and editing in one seamless flow. No handoffs, no middlemen. Less time, more creative consistency.",
     "pillar3Title": "AI + Experience",
-    "pillar3Text": "Artificial intelligence doesn't replace 20 years of trained eyes. It multiplies them. AI tools integrated into a professional workflow with the mastery of someone who knows what works."
+    "pillar3Text": "Artificial intelligence doesn't replace the visual judgment built over 20 years. It amplifies it. AI tools integrated into a professional workflow, guided by experience and a clear sense of what works."
   },
   "services": {
     "sectionTitle": "Services",
@@ -57,8 +57,8 @@
   },
   "ctaSection": {
     "headline": "Have a project in mind?",
-    "text": "Tell me what you're looking for. First discovery call is free, no strings attached.",
-    "ctaForm": "Write to me",
+    "text": "Tell me what you're looking for. The first discovery call is free, with no obligation.",
+    "ctaForm": "Get in touch",
     "ctaCalendly": "Book a call",
     "ctaWhatsapp": "WhatsApp"
   },
@@ -73,7 +73,7 @@
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Tell me about your project. I'll get back to you within 24 hours.",
+    "subtitle": "Tell me about your project. I'll reply within 24 hours.",
     "nameLabel": "Name",
     "emailLabel": "Email",
     "messageLabel": "Message",

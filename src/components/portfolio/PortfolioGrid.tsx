@@ -116,7 +116,7 @@ export default function PortfolioGrid({
             <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-2xl mb-4">
               {isIt
                 ? 'Questa è una selezione dei progetti a cui tengo di più, un mix di sfide tecniche e narrazioni creative. Ogni lavoro è il risultato di una stretta collaborazione con agenzie, registi e fotografi per trasformare una visione in realtà.'
-                : 'This is a selection of the projects I care most about, a mix of technical challenges and creative narratives. Each work is the result of close collaboration with agencies, directors and photographers to transform a vision into reality.'}
+                : 'This is a selection of the projects I care most about, combining technical challenges with creative storytelling. Each project is the result of close collaboration with agencies, directors and photographers to turn a creative vision into finished work.'}
             </p>
             <p className="text-text-muted text-sm md:text-base leading-relaxed max-w-2xl">
               {isIt

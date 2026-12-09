@@ -6,10 +6,10 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     const isIt = locale === 'it';
     const title = isIt
         ? 'Contatti | Piero Perilli — VFX e Post Produzione Roma'
-        : 'Contact | Piero Perilli — VFX & Post Production Rome';
+        : 'Contact | Piero Perilli — VFX & Post-Production in Rome';
     const description = isIt
         ? 'Contattami per il tuo progetto. VFX, motion graphics, color grading e post-produzione video a Roma. Rispondo personalmente entro 24 ore.'
-        : 'Get in touch about your project. VFX, motion graphics, color grading and video post-production in Rome. I personally reply within 24 hours.';
+        : 'Get in touch about your project. VFX, motion graphics, color grading and video post-production in Rome. I\'ll reply personally within 24 hours.';
 
     return {
         title,

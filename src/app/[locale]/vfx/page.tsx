@@ -137,13 +137,13 @@ const contentIT = {
 const contentEN = {
   sectionLabel: 'VFX',
   h1: 'VFX for Commercials and Film — Rome, Italy',
-  heroSubtitle: 'Creative and realistic visual effects for cinema, advertising and digital content.',
+  heroSubtitle: 'Creative, photorealistic visual effects for film, advertising and digital content.',
 
   introTitle: 'Visual Effects that Transform Your Vision into Reality.',
   introText: `<p>My mission is to take your film production, commercial or video to the next level, creating scenes the audience perceives as real.</p>
 <p>I integrate digital elements into live footage with photorealistic precision — the goal is that the viewer doesn't think "nice compositing," but simply "great scene." When visual effects truly work, they're invisible.</p>
-<p>I work on films, short films, commercials and digital content from Rome, across Italy and for international productions. As a freelance VFX artist, I&apos;m available for projects of any scale — from a single shot to full VFX supervision. Each project has different timelines and standards, but the care is the same. Whether it's removing a safety wire or building an entire CG environment, it's the detail that makes the difference between professional work and work that "shows."</p>
-<p>VFX often integrates into my <a href="/en/post-production" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">post-production</a> and <a href="/en/motion-graphics" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">motion graphics</a> workflow — a single flow that ensures visual coherence from start to finish.</p>`,
+<p>I work on films, short films, commercials and digital content from Rome, across Italy and for international productions. As a freelance VFX artist, I&apos;m available for projects of any scale — from a single shot to full VFX supervision. Each project has different timelines and standards, but the care is the same. Whether it's removing a safety wire or building an entire CG environment, attention to detail is what separates professional work from work that gives itself away.</p>
+<p>VFX often sits within my broader <a href="/en/post-production" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">post-production</a> and <a href="/en/motion-graphics" class="text-accent underline underline-offset-2 hover:text-text-primary transition-colors">motion graphics</a> workflow — a single flow that ensures visual coherence from start to finish.</p>`,
   introImage: '/images/services/vfx-compositing-cortometraggio-along-came-ruby-roma.webp',
   introImageAlt: 'VFX compositing for the short film Along Came Ruby — Piero Perilli VFX artist Rome Italy',
 
@@ -159,7 +159,7 @@ const contentEN = {
     {
       name: 'Green Screen',
       tag: 'Chroma Keying',
-      description: `<p>I extract your subjects from green screen with surgical precision. My work focuses on the hardest details — hair, motion blur, reflections — aiming for perfect edges and clean, artifact-free integration. After thousands of shots, I recognize problems before they become ones.</p>`,
+      description: `<p>I extract your subjects from green screen with surgical precision. My work focuses on the hardest details — hair, motion blur, reflections — aiming for perfect edges and clean, artifact-free integration. After thousands of shots, I recognize potential problems before they become real issues.</p>`,
     },
     {
       name: 'Set Extension',
@@ -183,7 +183,7 @@ const contentEN = {
     },
   ],
 
-  approachTitle: 'My artisan approach to VFX',
+  approachTitle: 'My craft-led approach to VFX',
   pillars: [
     {
       number: '1',
@@ -193,12 +193,12 @@ const contentEN = {
     {
       number: '2',
       title: 'Obsessive Precision.',
-      text: 'For me, every pixel counts. My obsession for detail comes from a world of clockwork mechanisms — I learned precision by disassembling watches, and today I apply it to every single shot. The result is photorealistic, flawless integration.',
+      text: 'For me, every pixel counts. My obsession with detail comes from a world of clockwork mechanisms — I learned precision by disassembling watches, and today I apply it to every single shot. The result is photorealistic, flawless integration.',
     },
     {
       number: '3',
       title: 'Creative Problem Solving.',
-      text: 'I\'m not just a technical executor. I approach every project as a creative partner, finding the most powerful and effective visual solution for your production challenges, respecting timelines and budget. I manage VFX, editing and color in one workflow — no handoffs, no lost briefings.',
+      text: 'I\'m not just a technician. I approach every project as a creative partner, finding the most powerful and effective visual solution for your production challenges, respecting timelines and budget. I manage VFX, editing and color in one workflow — no handoffs, no lost context.',
     },
   ],
 
@@ -209,7 +209,7 @@ const contentEN = {
     { title: 'Stalking — TV commercial for the Italian Ministry of Equal Opportunities, VFX and 3D cage', link: '/en/portfolio/stalking-spot' },
     { title: 'I Am Curious Johnny — Julien Temple, VFX and clean-up', link: '/en/portfolio/i-am-curious-johnny' },
     { title: 'Floverr — film in production, VFX supervision', link: '/en/portfolio/floverr' },
-    { title: 'Gucci Kids — green screen compositing for the Gucci Kids campaign spot', link: '/en/portfolio/gucci-kids' },
+    { title: 'Gucci Kids — green screen compositing for the Gucci Kids campaign', link: '/en/portfolio/gucci-kids' },
     { title: '📖 Read: AI and VFX in commercials — what changes on set', link: '/en/blog/ai-vfx-commercials-hybrid-production-on-set' },
     { title: '📖 Read: VFX for independent cinema — workflow guide', link: '/en/blog/vfx-independent-film-workflow-guide' },
     { title: '📖 Read: VFX Breakdown of Along Came Ruby', link: '/en/blog/vfx-breakdown-along-came-ruby' },
@@ -220,7 +220,7 @@ const contentEN = {
 
   ctaTitle: 'Ready to bring your',
   ctaSubtitle: 'vision to life?',
-  ctaText: "Let's discuss how I can elevate your next project with high-level visual effects. I personally read every request and respond promptly — let's transform your ideas into unforgettable images together.",
+  ctaText: "Let's discuss how I can elevate your next project with high-end visual effects. I personally read every request and respond promptly — let's transform your ideas into unforgettable images together.",
 };
 
 export default function VFXPage({ params: { locale } }: { params: { locale: string } }) {

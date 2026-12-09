@@ -7,16 +7,16 @@ import { ArrowRight, Calendar, MessageCircle } from 'lucide-react';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 
 const filmography = [
-  { title: 'I Am Curious Johnny', role: 'VFX', detail: 'Film di Julian Temple', link: 'https://www.imdb.com/title/tt35450650/' },
-  { title: 'Floverr', role: 'VFX', detail: 'Film', link: 'https://www.imdb.com/title/tt36724898/' },
-  { title: 'Non tutto è perduto', role: 'Montaggio e Color', detail: 'Film cinema', link: 'https://www.imdb.com/title/tt31173315/' },
-  { title: 'A mamma non piace', role: 'Color', detail: 'Film cinema', link: 'https://www.imdb.com/title/tt38095764/' },
-  { title: 'Breaking dalla strada alle olimpiadi', role: 'Montaggio e Color', detail: 'Documentario RaiPlay', link: 'https://www.raiplay.it/programmi/breakingdallastradaalleolimpiadi' },
-  { title: 'Radio Caterina', role: 'Montaggio, Color, Animazioni', detail: 'Documentario History Channel', link: 'https://www.imdb.com/title/tt29257837/' },
-  { title: 'Along Came Ruby', role: 'VFX', detail: 'Cortometraggio', link: 'https://www.imdb.com/title/tt28106482/' },
-  { title: 'Isole', role: 'Post-produzione', detail: 'Film', link: 'https://www.imdb.com/it/title/tt5429970/' },
-  { title: 'Frangiamore', role: 'Post-produzione', detail: 'Fashion Film', link: 'https://www.imdb.com/it/title/tt13472468/' },
-  { title: 'Pleiadi', role: 'Regia, Montaggio, Color, VFX', detail: 'Videoclip', link: 'https://www.imdb.com/it/title/tt33739333/' },
+  { title: 'I Am Curious Johnny', roleIt: 'VFX', roleEn: 'VFX', detailIt: 'Film di Julian Temple', detailEn: 'Film by Julien Temple', link: 'https://www.imdb.com/title/tt35450650/' },
+  { title: 'Floverr', roleIt: 'VFX', roleEn: 'VFX', detailIt: 'Film', detailEn: 'Film', link: 'https://www.imdb.com/title/tt36724898/' },
+  { title: 'Non tutto è perduto', roleIt: 'Montaggio e Color', roleEn: 'Editing & Color', detailIt: 'Film cinema', detailEn: 'Feature film', link: 'https://www.imdb.com/title/tt31173315/' },
+  { title: 'A mamma non piace', roleIt: 'Color', roleEn: 'Color', detailIt: 'Film cinema', detailEn: 'Feature film', link: 'https://www.imdb.com/title/tt38095764/' },
+  { title: 'Breaking dalla strada alle olimpiadi', roleIt: 'Montaggio e Color', roleEn: 'Editing & Color', detailIt: 'Documentario RaiPlay', detailEn: 'RaiPlay documentary', link: 'https://www.raiplay.it/programmi/breakingdallastradaalleolimpiadi' },
+  { title: 'Radio Caterina', roleIt: 'Montaggio, Color, Animazioni', roleEn: 'Editing, Color & Animation', detailIt: 'Documentario History Channel', detailEn: 'History Channel documentary', link: 'https://www.imdb.com/title/tt29257837/' },
+  { title: 'Along Came Ruby', roleIt: 'VFX', roleEn: 'VFX', detailIt: 'Cortometraggio', detailEn: 'Short film', link: 'https://www.imdb.com/title/tt28106482/' },
+  { title: 'Isole', roleIt: 'Post-produzione', roleEn: 'Post-Production', detailIt: 'Film', detailEn: 'Film', link: 'https://www.imdb.com/it/title/tt5429970/' },
+  { title: 'Frangiamore', roleIt: 'Post-produzione', roleEn: 'Post-Production', detailIt: 'Fashion Film', detailEn: 'Fashion film', link: 'https://www.imdb.com/it/title/tt13472468/' },
+  { title: 'Pleiadi', roleIt: 'Regia, Montaggio, Color, VFX', roleEn: 'Direction, Editing, Color & VFX', detailIt: 'Videoclip', detailEn: 'Music video', link: 'https://www.imdb.com/it/title/tt33739333/' },
 ];
 
 export default function ChiSonoPage() {
@@ -97,11 +97,11 @@ export default function ChiSonoPage() {
                     </>
                   ) : (
                     <>
-                      <p>Since childhood, my life has been tied to art. I&apos;ve always drawn and painted, finding in image creation my most instinctive, natural expression. Yet my official professional path was another: that of a watchmaker.</p>
-                      <p>In that world of perfect mechanisms, I absorbed an obsession for detail and infinite patience, without yet knowing I was forging the tools I would one day apply to that never-dormant passion.</p>
-                      <p>That same precision found its true calling in digital art, cultivated at night until a chance encounter with a director changed everything. He saw in my personal experiments the same spark I felt and opened the doors of the set to me.</p>
-                      <p>It was a choice of the heart: I left the precision of clockwork for the equally rigorous but infinitely more expressive precision of pixels.</p>
-                      <p>Today, after more than twenty years and prestigious sets, the hunger is the same. This isn&apos;t just my work; it&apos;s my nature. It&apos;s a constant pursuit of perfection that has always been with me, from assembling a mechanism to bringing an image to life.</p>
+                      <p>Since childhood, art has always been part of my life. I&apos;ve always drawn and painted; making images was my most instinctive form of expression. Professionally, though, I started somewhere else: as a watchmaker.</p>
+                      <p>In that world of precise mechanisms, I developed an obsession with detail and an almost endless patience, without knowing I was building the skills I would later bring to visual work.</p>
+                      <p>That precision eventually found its place in digital art, which I pursued at night until a chance encounter with a director changed everything. He saw something in my personal experiments and opened the door to professional production.</p>
+                      <p>Leaving watchmaking for pixels was a personal choice: the same rigor, but with far more room for expression.</p>
+                      <p>More than twenty years later, the drive is unchanged. This is not just my job; it is how I work and think — a constant search for precision, from assembling a mechanism to building an image.</p>
                     </>
                   )}
                 </div>
@@ -132,9 +132,9 @@ export default function ChiSonoPage() {
                   </>
                 ) : (
                   <>
-                    <p>Video post-production expert with over 20 years of experience, specialized in visual effects (VFX), editing for films, music videos, short films and documentaries, 2D/3D motion graphics and compositing.</p>
-                    <p>DaVinci Resolve certified for Color Correction and Fusion. Expert in After Effects, 3ds Max, ZBrush, Character Creator, Unreal Engine and Premiere.</p>
-                    <p>I&apos;m a hybrid profile that merges 3D Generalist, VFX, Editing and Motion Design into a single workflow. This approach allows me to anticipate problems, optimize timelines and ensure stylistic coherence.</p>
+                    <p>Video post-production specialist with over 20 years of experience, working across visual effects (VFX), film editing, music videos, short films, documentaries, 2D/3D motion graphics and compositing.</p>
+                    <p>DaVinci Resolve certified in Color Correction and Fusion. Experienced with After Effects, 3ds Max, ZBrush, Character Creator, Unreal Engine and Premiere Pro.</p>
+                    <p>I work across 3D, VFX, editing and motion design in one integrated workflow. This allows me to anticipate problems, streamline production and maintain visual consistency from one stage to the next.</p>
                     <p>Based in Rome, available as a freelance VFX artist throughout Italy and for international productions.</p>
                   </>
                 )}
@@ -161,10 +161,10 @@ export default function ChiSonoPage() {
                         ) : (
                           <span className="text-text-primary text-sm font-medium">{film.title}</span>
                         )}
-                        <span className="text-text-muted text-xs ml-2">— {film.detail}</span>
+                        <span className="text-text-muted text-xs ml-2">— {isIt ? film.detailIt : film.detailEn}</span>
                       </div>
                       <span className="text-accent text-xs font-semibold uppercase tracking-wider shrink-0">
-                        {film.role}
+                        {isIt ? film.roleIt : film.roleEn}
                       </span>
                     </div>
                   ))}
@@ -213,7 +213,7 @@ export default function ChiSonoPage() {
             <p className="text-text-secondary max-w-xl mx-auto mb-10 text-sm md:text-base">
               {isIt
                 ? 'Se la mia storia e il mio approccio al lavoro sono ciò di cui il tuo prossimo progetto ha bisogno, allora non serve aggiungere altro.'
-                : "If my story and my approach to work are what your next project needs, then there&apos;s nothing more to add."}
+                : "If my experience and approach are what your next project needs, there isn't much more to add."}
             </p>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -222,7 +222,7 @@ export default function ChiSonoPage() {
                 href={isIt ? '/contatti' : '/en/contact'}
                 className="btn-primary"
               >
-                {isIt ? 'Scrivimi' : 'Write me'}
+                {isIt ? 'Scrivimi' : 'Get in touch'}
                 <ArrowRight size={16} />
               </Link>
               <a
