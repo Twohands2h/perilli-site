@@ -110,6 +110,36 @@ function useVideoManager() {
     return { registerIframe, registerVideo, stopOthers };
 }
 
+/* ───────── Facade per gli embed YouTube / Vimeo ───────── */
+// Prima del clic: poster self-hosted e pulsante play, nessuna richiesta a YouTube/Vimeo.
+// Al clic: lo stesso iframe di prima (stessi parametri) con autoplay=1.
+function EmbedFacade({ src, title, poster, label, registerIframe }: {
+    src: string; title: string; poster: string; label: string;
+    registerIframe: (el: HTMLIFrameElement | null) => void;
+}) {
+    const [active, setActive] = useState(false);
+    const frameRef = useRef<HTMLIFrameElement | null>(null);
+    useEffect(() => { if (active) frameRef.current?.focus(); }, [active]);
+    if (active) {
+        return (
+            <iframe ref={(el) => { frameRef.current = el; registerIframe(el); }} src={`${src}&autoplay=1`}
+                className="absolute inset-0 w-full h-full" style={{ border: 0 }}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen title={title} />
+        );
+    }
+    return (
+        <button type="button" onClick={() => setActive(true)} aria-label={label}
+            className="group absolute inset-0 w-full h-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <Image src={poster} alt="" fill className="object-cover" sizes="(max-width: 1280px) 100vw, 1280px" />
+            <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <svg className="w-7 h-7 md:w-8 md:h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+            </span>
+        </button>
+    );
+}
+
 /* ───────── Titolo localizzato dei blocchi media ───────── */
 // titleIt / titleEn se presenti, altrimenti il campo legacy title (vale per entrambe le lingue).
 type TitledBlock = { title?: string; titleIt?: string; titleEn?: string };
@@ -215,8 +245,13 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
                 <div className="section-container">
                     {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
-                        <iframe ref={vm.registerIframe} src={iframeSrc} className="absolute inset-0 w-full h-full" style={{ border: 0 }}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen title={blockTitle || 'Video'} />
+                        {block.poster ? (
+                            <EmbedFacade src={iframeSrc} title={blockTitle || 'Video'} poster={block.poster} registerIframe={vm.registerIframe}
+                                label={isIt ? `Riproduci il video${blockTitle ? `: ${blockTitle}` : ''}` : `Play video${blockTitle ? `: ${blockTitle}` : ''}`} />
+                        ) : (
+                            <iframe ref={vm.registerIframe} src={iframeSrc} className="absolute inset-0 w-full h-full" style={{ border: 0 }}
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen title={blockTitle || 'Video'} />
+                        )}
                     </div>
                 </div>
             );

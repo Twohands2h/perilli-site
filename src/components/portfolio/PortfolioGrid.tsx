@@ -25,6 +25,9 @@ export interface PortfolioFeature {
   position: number;
 }
 
+// Card della prima riga (la griglia ha 2 colonne da md in su, 1 su mobile).
+const FIRST_ROW = 2;
+
 type GridItem = {
   key: string;
   href: string;
@@ -153,9 +156,14 @@ export default function PortfolioGrid({
       <section className="pb-14 md:pb-20 lg:pb-28">
         <div className="section-container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 lg:gap-8">
-            {items.map((item, i) => (
+            {items.map((item, i) => {
+              // Prima riga della griglia (2 colonne da md in su, 1 su mobile): visibile al primo render,
+              // senza dissolvenza e senza lazy, perché contiene l'elemento LCP della pagina.
+              const firstRow = i < FIRST_ROW;
+              return (
               <AnimateOnScroll
                 key={item.key}
+                eager={firstRow}
                 delay={(initialVisible && i >= initialVisible ? i - initialVisible : i) * 80}
                 className={isHidden(i) ? 'hidden' : ''}
               >
@@ -179,6 +187,8 @@ export default function PortfolioGrid({
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 50vw"
+                      priority={firstRow}
+                      fadeIn={!firstRow}
                     />
                   )}
 
@@ -206,7 +216,8 @@ export default function PortfolioGrid({
                   </div>
                 </Link>
               </AnimateOnScroll>
-            ))}
+              );
+            })}
           </div>
 
           {collapsed && (

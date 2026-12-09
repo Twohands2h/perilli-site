@@ -3,9 +3,11 @@
 import Image, { type ImageProps } from 'next/image';
 import { useState } from 'react';
 
-export default function SafeImage(props: ImageProps) {
+// fadeIn=false: niente shimmer né dissolvenza all'arrivo dell'immagine (per le immagini above the fold
+// che sono l'elemento LCP: l'opacità 0 iniziale ne ritarderebbe la comparsa). Default: comportamento di sempre.
+export default function SafeImage({ fadeIn = true, ...props }: ImageProps & { fadeIn?: boolean }) {
     const [failed, setFailed] = useState(false);
-    const [loaded, setLoaded] = useState(false);
+    const [loaded, setLoaded] = useState(!fadeIn);
 
     if (failed) {
         return <div className="w-full h-full bg-[#131313]" />;
@@ -13,7 +15,7 @@ export default function SafeImage(props: ImageProps) {
 
     return (
         <>
-            {!loaded && (
+            {fadeIn && !loaded && (
                 <div
                     className="absolute inset-0 z-[1]"
                     style={{

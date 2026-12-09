@@ -5,7 +5,7 @@ export type ContentBlock =
     | { type: 'text'; textIt: string; textEn: string; caption?: boolean } // caption: didascalia breve, stretta sotto il media precedente
     | { type: 'image'; src: string; alt: { it: string; en: string }; fullWidth?: boolean }
     | { type: 'gallery'; images: { src: string; alt: { it: string; en: string } }[]; columns?: 2 | 3 | 4 }
-    | { type: 'video'; embedId: string; platform: 'youtube' | 'vimeo'; title?: string; titleIt?: string; titleEn?: string }
+    | { type: 'video'; embedId: string; platform: 'youtube' | 'vimeo'; title?: string; titleIt?: string; titleEn?: string; poster?: string } // poster self-hosted → facade: l'iframe si carica solo al clic
     | { type: 'video-mp4'; url: string; poster?: string; title?: string; titleIt?: string; titleEn?: string; uploadDate?: string; duration?: string; descriptionIt?: string; descriptionEn?: string } // con uploadDate → VideoObject JSON-LD
     | { type: 'heading'; textIt: string; textEn: string } // H2 descrittivo dentro i content block
     | { type: 'video-loop'; url: string; poster?: string; title?: string; titleIt?: string; titleEn?: string }
@@ -205,7 +205,7 @@ export const projects: Project[] = [
         resultIt: 'Un video che unisce precisione tecnica e racconto emotivo \u2014 esattamente quello che serve a un brand con sessant\u2019anni di storia per comunicare il proprio DNA senza retorica.\n\nUtilizzato per il lancio ufficiale del prodotto e la comunicazione sui canali del brand.',
         resultEn: 'A video combining technical precision and emotional storytelling \u2014 exactly what a brand with sixty years of history needs to communicate its DNA without rhetoric.\n\nUsed for the official product launch and communication across the brand\u2019s channels.',
         contentBlocks: [
-            { type: 'video', embedId: '1018292404', platform: 'vimeo', titleIt: 'Guerciotti 60 Anni \u2014 Video Animazione 3D Prodotto', titleEn: 'Guerciotti 60 Years \u2014 3D Product Animation' },
+            { type: 'video', embedId: '1018292404', platform: 'vimeo', poster: '/images/portfolio/guerciotti-60-anni-video-poster.webp', titleIt: 'Guerciotti 60 Anni \u2014 Video Animazione 3D Prodotto', titleEn: 'Guerciotti 60 Years \u2014 3D Product Animation' },
             { type: 'image', src: '/images/portfolio/guerciotti-sixty-saldatura-tubo-carbonio-simulazione.webp', alt: { it: 'Simulazione saldatura tubo carbonio Guerciotti Sixty \u2014 Unreal Engine 5.6', en: 'Carbon tube welding simulation Guerciotti Sixty \u2014 Unreal Engine 5.6' }, fullWidth: true },
             {
                 type: 'gallery', images: [
@@ -632,6 +632,7 @@ export const projects: Project[] = [
                 type: 'video',
                 embedId: 'mowfqwBd_Tc',
                 platform: 'youtube',
+                poster: '/images/portfolio/frangiamore/frangiamore-video-poster.webp',
                 titleIt: 'Frangiamore \u2014 Cortometraggio completo',
                 titleEn: 'Frangiamore \u2014 Full Short Film'
             },
