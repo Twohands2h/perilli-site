@@ -5,11 +5,11 @@ export type ContentBlock =
     | { type: 'text'; textIt: string; textEn: string; caption?: boolean } // caption: didascalia breve, stretta sotto il media precedente
     | { type: 'image'; src: string; alt: { it: string; en: string }; fullWidth?: boolean }
     | { type: 'gallery'; images: { src: string; alt: { it: string; en: string } }[]; columns?: 2 | 3 | 4 }
-    | { type: 'video'; embedId: string; platform: 'youtube' | 'vimeo'; title?: string }
-    | { type: 'video-mp4'; url: string; poster?: string; title?: string; uploadDate?: string; duration?: string; descriptionIt?: string; descriptionEn?: string } // con uploadDate → VideoObject JSON-LD
+    | { type: 'video'; embedId: string; platform: 'youtube' | 'vimeo'; title?: string; titleIt?: string; titleEn?: string }
+    | { type: 'video-mp4'; url: string; poster?: string; title?: string; titleIt?: string; titleEn?: string; uploadDate?: string; duration?: string; descriptionIt?: string; descriptionEn?: string } // con uploadDate → VideoObject JSON-LD
     | { type: 'heading'; textIt: string; textEn: string } // H2 descrittivo dentro i content block
-    | { type: 'video-loop'; url: string; poster?: string; title?: string }
-    | { type: 'video-loop-gallery'; videos: { url: string; title?: string }[]; columns?: number; title?: string };
+    | { type: 'video-loop'; url: string; poster?: string; title?: string; titleIt?: string; titleEn?: string }
+    | { type: 'video-loop-gallery'; videos: { url: string; title?: string }[]; columns?: number; title?: string; titleIt?: string; titleEn?: string };
 
 export interface Project {
     slug: string;
@@ -21,6 +21,7 @@ export interface Project {
     clientEn?: string; // se assente, in inglese si usa client
     year: string;
     role: string;
+    roleEn?: string; // se assente, in inglese si usa role
     thumbnail: string;
     thumbnailVideo?: string; // MP4 for animated preview on hover
     thumbnailAlt: { it: string; en: string };
@@ -96,7 +97,7 @@ export const projects: Project[] = [
         resultIt: 'Uno spot in cui si vedono la Calabria, le persone e il prodotto, non la tecnica. Per la mia parte, diciotto shot in dodici giorni, con circa 650 asset tra immagini e video.<br /><br />L’AI ha lavorato dove dava un vantaggio reale: liquidi, riprese aeree, elementi di scena. Il metodo tradizionale ha tenuto tutto ciò che richiedeva controllo assoluto: prodotto, etichette, packshot, insegne.',
         resultEn: 'A commercial where you see Calabria, the people and the product, not the technique. On my side, eighteen shots in twelve days, with around 650 image and video assets.<br /><br />AI worked where it gave a real advantage: liquids, aerial shots, scene elements. Traditional methods held everything that needed absolute control: product, labels, packshot, signage.',
         contentBlocks: [
-            { type: 'video-mp4', url: '/videos/caffo.mp4', poster: '/images/portfolio/vecchio-amaro-del-capo-spot-bottiglia-ghiacciata-poster.webp', title: 'Spot', uploadDate: '2026-06-26T00:00:00+02:00', duration: 'PT59S', descriptionIt: 'Spot estate 2026 di Vecchio Amaro del Capo, «Capo That Moment», girato a Pizzo e andato in onda su Rai e Mediaset. Piero Perilli ha lavorato come VFX artist, tra AI generativa, tracking e compositing.', descriptionEn: 'Summer 2026 commercial for Vecchio Amaro del Capo, “Capo That Moment”, shot in Pizzo and aired on Rai and Mediaset. Piero Perilli worked as VFX artist, combining generative AI, tracking and compositing.' },
+            { type: 'video-mp4', url: '/videos/caffo.mp4', poster: '/images/portfolio/vecchio-amaro-del-capo-spot-bottiglia-ghiacciata-poster.webp', titleIt: 'Spot', titleEn: 'Commercial', uploadDate: '2026-06-26T00:00:00+02:00', duration: 'PT59S', descriptionIt: 'Spot estate 2026 di Vecchio Amaro del Capo, «Capo That Moment», girato a Pizzo e andato in onda su Rai e Mediaset. Piero Perilli ha lavorato come VFX artist, tra AI generativa, tracking e compositing.', descriptionEn: 'Summer 2026 commercial for Vecchio Amaro del Capo, “Capo That Moment”, shot in Pizzo and aired on Rai and Mediaset. Piero Perilli worked as VFX artist, combining generative AI, tracking and compositing.' },
             { type: 'text', textIt: 'Seicentocinquanta asset in dodici giorni non si gestiscono a memoria. Al decimo giorno sono arrivate modifiche su shot realizzati il secondo giorno, già approvati. In Rewake, per ogni shot c’erano l’immagine di riferimento, il prompt, la piattaforma e il modello usati. Sono ripartito da lì invece di cercare tra Magnific, ComfyUI, Higgsfield e Runway: una modifica, non una ricerca.<br /><br /><a href="https://rewake.studio?utm_source=pieroperilli.com&amp;utm_medium=referral&amp;utm_campaign=portfolio-amaro" target="_blank" rel="noopener">Scopri Rewake</a>', textEn: 'Six hundred and fifty assets in twelve days cannot be managed from memory. On day ten, changes came in on shots made on day two and already approved. In Rewake, each shot had its reference image, prompt, platform and model on record. I picked up from there instead of searching through Magnific, ComfyUI, Higgsfield and Runway: a change, not a search.<br /><br /><a href="https://rewake.studio?utm_source=pieroperilli.com&amp;utm_medium=referral&amp;utm_campaign=portfolio-amaro" target="_blank" rel="noopener">Discover Rewake</a>' },
             { type: 'text', textIt: 'Cliente: Gruppo Caffo 1915<br />Agenzia: PubliOne<br />Direzione creativa: Paolo Ferrigno<br />Art direction: Marco Russo<br />Produzione: DOGODOT, a vision by Daitona<br />Regia: Marco De Aguilar<br />VFX Director Supervisor: Oscar Martínez<br />VFX Art Director &amp; Technical Supervisor: Pau Cierre<br />Post-produzione video: Alliance Artists AI<br />VFX Artist: Piero Perilli<br /><br />Strumenti del mio intervento: After Effects e Mocha per tracking, compositing e insegne. ComfyUI, Magnific, Higgsfield e Runway per la generazione. Rewake per la tracciabilità della produzione.', textEn: 'Client: Gruppo Caffo 1915<br />Agency: PubliOne<br />Creative direction: Paolo Ferrigno<br />Art direction: Marco Russo<br />Production: DOGODOT, a vision by Daitona<br />Director: Marco De Aguilar<br />VFX Director Supervisor: Oscar Martínez<br />VFX Art Director &amp; Technical Supervisor: Pau Cierre<br />Video post-production: Alliance Artists AI<br />VFX Artist: Piero Perilli<br /><br />Tools on my part: After Effects and Mocha for tracking, compositing and signage. ComfyUI, Magnific, Higgsfield and Runway for generation. Rewake for production traceability.' },
             { type: 'heading', textIt: 'Cosa è stato generato con l’AI e cosa è rimasto VFX tradizionale', textEn: 'What was generated with AI and what stayed traditional VFX' },
@@ -204,7 +205,7 @@ export const projects: Project[] = [
         resultIt: 'Un video che unisce precisione tecnica e racconto emotivo \u2014 esattamente quello che serve a un brand con sessant\u2019anni di storia per comunicare il proprio DNA senza retorica.\n\nUtilizzato per il lancio ufficiale del prodotto e la comunicazione sui canali del brand.',
         resultEn: 'A video combining technical precision and emotional storytelling \u2014 exactly what a brand with sixty years of history needs to communicate its DNA without rhetoric.\n\nUsed for the official product launch and communication across the brand\u2019s channels.',
         contentBlocks: [
-            { type: 'video', embedId: '1018292404', platform: 'vimeo', title: 'Guerciotti 60 Anni \u2014 Video Animazione 3D Prodotto' },
+            { type: 'video', embedId: '1018292404', platform: 'vimeo', titleIt: 'Guerciotti 60 Anni \u2014 Video Animazione 3D Prodotto', titleEn: 'Guerciotti 60 Years \u2014 3D Product Animation' },
             { type: 'image', src: '/images/portfolio/guerciotti-sixty-saldatura-tubo-carbonio-simulazione.webp', alt: { it: 'Simulazione saldatura tubo carbonio Guerciotti Sixty \u2014 Unreal Engine 5.6', en: 'Carbon tube welding simulation Guerciotti Sixty \u2014 Unreal Engine 5.6' }, fullWidth: true },
             {
                 type: 'gallery', images: [
@@ -233,6 +234,7 @@ export const projects: Project[] = [
         category: 'motion',
         categoryLabel: { it: `Motion Graphics`, en: `Motion Graphics` },
         client: 'Palazzo Cipolla, Roma',
+        clientEn: 'Palazzo Cipolla, Rome',
         year: '2023',
         role: 'Motion Designer',
         thumbnail: '/images/portfolio/ipotesi-metaverso-iride-particellare-stardust.webp',
@@ -284,6 +286,7 @@ export const projects: Project[] = [
         client: 'History Channel / David Orlandelli',
         year: '2024',
         role: 'Montaggio, Color Grading, Animazioni',
+        roleEn: 'Editing, Color Grading, Animation',
         thumbnail: '/images/portfolio/radio-caterina-documentario-history-channel.webp',
         thumbnailAlt: { it: `Post-produzione documentario Radio Caterina \u2014 History Channel`, en: `Post-production Radio Caterina documentary \u2014 History Channel` },
         heroImage: '/images/portfolio/radio-caterina-documentario-history-channel.webp',
@@ -322,6 +325,7 @@ export const projects: Project[] = [
         client: 'RaiPlay / Fabrizio Silvestri',
         year: '2024',
         role: 'Montaggio e Color Grading',
+        roleEn: 'Editing & Color Grading',
         thumbnail: '/images/portfolio/breaking-olimpiadi-documentario-raiplay.webp',
         thumbnailAlt: { it: `Post-produzione documentario Breaking \u2014 RaiPlay`, en: `Post-production Breaking documentary \u2014 RaiPlay` },
         heroImage: '/images/portfolio/breaking-olimpiadi-documentario-raiplay.webp',
@@ -350,6 +354,7 @@ export const projects: Project[] = [
         client: 'Doppelg\u00E4nger',
         year: '2023',
         role: 'Compositing Foto/Video, VFX, AI',
+        roleEn: 'Photo & Video Compositing, VFX, AI',
         thumbnail: '/images/portfolio/doppelganger-scacchi-compositing-finale.webp',
         thumbnailAlt: { it: `Compositing fotografico campagna Doppelg\u00E4nger \u2014 scena scacchi`, en: `Photo compositing Doppelg\u00E4nger campaign \u2014 chess scene` },
         heroImage: '/images/portfolio/doppelganger-scacchi-compositing-finale.webp',
@@ -422,8 +427,8 @@ export const projects: Project[] = [
                 ], columns: 3
             },
             { type: 'text', textIt: 'Making of: due video che mostrano il processo di compositing dalla ripresa in studio al risultato finale.', textEn: 'Making of: two videos showing the compositing process from studio shoot to final result.' },
-            { type: 'video-mp4', url: '/videos/portfolio/doppelganger-bts-scacchi-making-of.mp4', title: 'Making of \u2014 Scena Scacchi' },
-            { type: 'video-mp4', url: '/videos/portfolio/doppelganger-bts-vigile-making-of.mp4', title: 'Making of \u2014 Scena Vigile' },
+            { type: 'video-mp4', url: '/videos/portfolio/doppelganger-bts-scacchi-making-of.mp4', titleIt: 'Making of \u2014 Scena Scacchi', titleEn: 'Making of \u2014 Chess Scene' },
+            { type: 'video-mp4', url: '/videos/portfolio/doppelganger-bts-vigile-making-of.mp4', titleIt: 'Making of \u2014 Scena Vigile', titleEn: 'Making of \u2014 Traffic Officer Scene' },
             { type: 'image', src: '/images/portfolio/doppelganger-compositing-stazione-hero.webp', alt: { it: 'Compositing scena stazione \u2014 campagna Doppelg\u00E4nger', en: 'Compositing station scene \u2014 Doppelg\u00E4nger campaign' }, fullWidth: true },
             { type: 'text', textIt: 'Software: After Effects e Photoshop per il compositing, AI generativa per sfondi e elementi ambientali, Premiere Pro per il montaggio, DaVinci Resolve per il color grading unificato.\n\nVideo e foto (girato): Nicolas Vanegas Sanchez.', textEn: 'Software: After Effects and Photoshop for compositing, generative AI for backgrounds and environmental elements, Premiere Pro for editing, DaVinci Resolve for unified color grading.\n\nVideo and photography (footage): Nicolas Vanegas Sanchez.' },
         ],
@@ -461,8 +466,8 @@ export const projects: Project[] = [
         contentBlocks: [
             { type: 'text', textIt: 'Il processo: studio del personaggio, rimozione del volto originale e animazione frame-by-frame integrata nel girato.', textEn: 'The process: character study, original face removal and frame-by-frame animation integrated into the footage.' },
             { type: 'image', src: '/images/portfolio/i-am-curious-johnny-mr-limo-espressioni-lipsync.webp', alt: { it: 'Studio fonemi, espressioni facciali e lipsync \u2014 Mr. Limo', en: 'Phoneme study, facial expressions and lipsync \u2014 Mr. Limo' }, fullWidth: true },
-            { type: 'video-mp4', url: '/videos/portfolio/i-am-curious-johnny-vfx-rimozione-volto.mp4', title: 'Rimozione volto e integrazione animazione \u2014 Mr. Limo' },
-            { type: 'video-mp4', url: '/videos/portfolio/i-am-curious-johnny-animazione-lipsync.mp4', title: 'Test animazione lipsync \u2014 Mr. Limo' },
+            { type: 'video-mp4', url: '/videos/portfolio/i-am-curious-johnny-vfx-rimozione-volto.mp4', titleIt: 'Rimozione volto e integrazione animazione \u2014 Mr. Limo', titleEn: 'Face Removal and Animation Integration \u2014 Mr. Limo' },
+            { type: 'video-mp4', url: '/videos/portfolio/i-am-curious-johnny-animazione-lipsync.mp4', titleIt: 'Test animazione lipsync \u2014 Mr. Limo', titleEn: 'Lip-Sync Animation Test \u2014 Mr. Limo' },
             { type: 'text', textIt: 'Software: After Effects per compositing e animazione, Mocha Pro per il tracking del volto, Photoshop per la ricostruzione digitale dei fonemi e delle espressioni.\n\nRegia: Julien Temple. In onda su <a href="https://www.primevideo.com/-/it/detail/I-Am-Curious-Johnny/0R68GPJN6AC0HDNJ3498QHBU89" target="_blank" rel="noopener">Prime Video</a> \u2014 <a href="https://www.imdb.com/it/title/tt35450650/">IMDB</a>', textEn: 'Software: After Effects for compositing and animation, Mocha Pro for face tracking, Photoshop for digital reconstruction of phonemes and expressions.\n\nDirected by Julien Temple. Streaming on <a href="https://www.primevideo.com/-/it/detail/I-Am-Curious-Johnny/0R68GPJN6AC0HDNJ3498QHBU89" target="_blank" rel="noopener">Prime Video</a> \u2014 <a href="https://www.imdb.com/it/title/tt35450650/">IMDB</a>' },
         ],
     },
@@ -532,6 +537,7 @@ export const projects: Project[] = [
         clientEn: 'Valerio de Berardinis (director)',
         year: '2016',
         role: 'Fotografia, VFX, Montaggio, Color Correction',
+        roleEn: 'Cinematography, VFX, Editing, Color Correction',
         thumbnail: '/images/portfolio/isole/isole-prua-nave-hero.webp',
         thumbnailAlt: { it: 'Isole \u2014 cortometraggio selezionato al Festival di Cannes 2016', en: 'Islands \u2014 short film selected at Cannes Film Festival 2016' },
         heroImage: '/images/portfolio/isole/isole-prua-nave-hero.webp',
@@ -601,6 +607,7 @@ export const projects: Project[] = [
         client: 'Sylvio Giardina',
         year: '2020',
         role: 'Cinematografia, Color Correction, VFX',
+        roleEn: 'Cinematography, Color Correction, VFX',
         thumbnail: '/images/portfolio/frangiamore/frangiamore-sylvio-giardina-hero.webp',
         thumbnailAlt: { it: 'Frangiamore \u2014 fashion film Sylvio Giardina Haute Couture, Roma', en: 'Frangiamore \u2014 fashion film Sylvio Giardina Haute Couture, Rome' },
         heroImage: '/images/portfolio/frangiamore/frangiamore-sylvio-giardina-hero.webp',
@@ -625,7 +632,8 @@ export const projects: Project[] = [
                 type: 'video',
                 embedId: 'mowfqwBd_Tc',
                 platform: 'youtube',
-                title: 'Frangiamore \u2014 Cortometraggio completo'
+                titleIt: 'Frangiamore \u2014 Cortometraggio completo',
+                titleEn: 'Frangiamore \u2014 Full Short Film'
             },
             {
                 type: 'text',
@@ -735,8 +743,10 @@ export const projects: Project[] = [
         category: 'vfx',
         categoryLabel: { it: 'VFX', en: 'VFX' },
         client: 'Ministero delle Pari Opportunit\u00E0 / Paolo Scarf\u00F2',
+        clientEn: 'Italian Ministry of Equal Opportunities / Paolo Scarf\u00F2',
         year: '2022',
         role: 'VFX, Animazione 3D, Compositing',
+        roleEn: 'VFX, 3D Animation, Compositing',
         thumbnail: '/images/portfolio/stalking-spot-ministero-pari-opportunita.webp',
         thumbnailAlt: { it: 'Spot Stalking \u2014 Ministero delle Pari Opportunit\u00E0', en: 'Stalking PSA \u2014 Italian Ministry of Equal Opportunities' },
         heroImage: '/images/portfolio/stalking-spot-ministero-pari-opportunita.webp',
@@ -752,7 +762,7 @@ export const projects: Project[] = [
         resultIt: 'Spot trasmesso sulle maggiori emittenti televisive italiane per il Ministero delle Pari Opportunit\u00E0. La metafora visiva della gabbia funziona a livello emotivo \u2014 lo spettatore sente la costrizione senza bisogno di parole.',
         resultEn: 'Commercial broadcast on major Italian television networks for the Ministry of Equal Opportunities. The visual metaphor of the cage works on an emotional level \u2014 the viewer feels the constraint without needing words.',
         contentBlocks: [
-            { type: 'video-mp4', url: '/videos/portfolio/stalking-spot-ministero-pari-opportunita.mp4', title: 'Spot Stalking \u2014 Ministero delle Pari Opportunit\u00E0' },
+            { type: 'video-mp4', url: '/videos/portfolio/stalking-spot-ministero-pari-opportunita.mp4', titleIt: 'Spot Stalking \u2014 Ministero delle Pari Opportunit\u00E0', titleEn: 'Stalking Commercial \u2014 Italian Ministry of Equal Opportunities' },
             { type: 'text', textIt: 'Software: 3ds Max per modellazione e animazione 3D, After Effects per compositing e integrazione, DaVinci Resolve per il color grading.\n\nRegia: Paolo Scarf\u00F2. Committente: Ministero delle Pari Opportunit\u00E0.', textEn: 'Software: 3ds Max for 3D modeling and animation, After Effects for compositing and integration, DaVinci Resolve for color grading.\n\nDirected by Paolo Scarf\u00F2. Client: Italian Ministry of Equal Opportunities.' },
         ],
     },
@@ -789,7 +799,7 @@ export const projects: Project[] = [
             { type: 'video-mp4', url: '/videos/portfolio/wonder-alba-turnaround-3d.mp4', title: 'Turnaround 3D \u2014 Wonder Alba Sci-Fi' },
             { type: 'image', src: '/images/portfolio/wonder-alba-costume-scifi-bianco.webp', alt: { it: 'Costume Sci-Fi bianco \u2014 Wonder Alba', en: 'White Sci-Fi costume \u2014 Wonder Alba' }, fullWidth: true },
             { type: 'image', src: '/images/portfolio/wonder-alba-super-poteri-vfx.webp', alt: { it: 'Super poteri Wonder Alba \u2014 Multi Beam e Precision Hyperthermia', en: 'Wonder Alba super powers \u2014 Multi Beam and Precision Hyperthermia' }, fullWidth: true },
-            { type: 'video-mp4', url: '/videos/portfolio/wonder-alba-animazione-voce-avatar.mp4', title: 'Test animazione con voce \u2014 Wonder Alba parla' },
+            { type: 'video-mp4', url: '/videos/portfolio/wonder-alba-animazione-voce-avatar.mp4', titleIt: 'Test animazione con voce \u2014 Wonder Alba parla', titleEn: 'Voice Animation Test \u2014 Wonder Alba Speaks' },
             { type: 'image', src: '/images/portfolio/wonder-alba-avatar-conversazionale-ai.webp', alt: { it: 'Avatar conversazionale AI \u2014 parla con Wonder Alba', en: 'AI conversational avatar \u2014 talk to Wonder Alba' }, fullWidth: true },
             { type: 'text', textIt: 'La chicca del progetto: Wonder Alba \u00E8 un avatar AI conversazionale. Ascolta, comprende e risponde vocalmente seguendo le linee guida aziendali di Medlogix. Integrazione con Convai e NVIDIA per l\u2019intelligenza artificiale conversazionale in tempo reale.\n\nSoftware: Character Creator per il personaggio, 3ds Max per modellazione e animazione, Unreal Engine 5 per il rendering in tempo reale, Convai e NVIDIA per l\u2019AI conversazionale.\n\n<a href="https://connector.eagle3dstreaming.com/v5/Piero/WonderAlbaDesktop/mic" target="_blank" rel="noopener">Prova la demo: parla con Wonder Alba</a>', textEn: 'The project highlight: Wonder Alba is a conversational AI avatar. She listens, understands and responds vocally following Medlogix corporate guidelines. Integration with Convai and NVIDIA for real-time conversational artificial intelligence.\n\nSoftware: Character Creator for the character, 3ds Max for modeling and animation, Unreal Engine 5 for real-time rendering, Convai and NVIDIA for conversational AI.\n\n<a href="https://connector.eagle3dstreaming.com/v5/Piero/WonderAlbaDesktop/mic" target="_blank" rel="noopener">Try the demo: talk to Wonder Alba</a>' },
         ],
@@ -801,6 +811,7 @@ export const projects: Project[] = [
         category: 'animation',
         categoryLabel: { it: 'Animazione 3D', en: '3D Animation' },
         client: 'JOR (gioielli)',
+        clientEn: 'JOR (jewelry)',
         year: '2024',
         role: '3D Artist, Animator, Color Grading',
         thumbnail: '/images/portfolio/jor-liaison-colosseo-anelli-3d.webp',
@@ -821,7 +832,7 @@ export const projects: Project[] = [
         resultIt: 'Uno spot che presenta i gioielli JOR Liaison come oggetti da desiderare \u2014 immersi in un mondo che non esiste ma che sembra tangibile. Ogni anello brilla con la stessa intensit\u00E0 che avrebbe in una vetrina reale.',
         resultEn: 'A commercial that presents JOR Liaison jewelry as objects of desire \u2014 immersed in a world that doesn\u2019t exist but feels tangible. Every ring shines with the same intensity it would have in a real display.',
         contentBlocks: [
-            { type: 'video-mp4', url: '/videos/portfolio/jor-collezione-liaison-animazione-3d.mp4', title: 'Spot JOR \u2014 Collezione Liaison' },
+            { type: 'video-mp4', url: '/videos/portfolio/jor-collezione-liaison-animazione-3d.mp4', titleIt: 'Spot JOR \u2014 Collezione Liaison', titleEn: 'JOR Commercial \u2014 Liaison Collection' },
             {
                 type: 'gallery', images: [
                     { src: '/images/portfolio/jor-liaison-anello-colonna-3d.webp', alt: { it: 'Anello su colonna romana \u2014 JOR Liaison', en: 'Ring on Roman column \u2014 JOR Liaison' } },
@@ -906,7 +917,7 @@ export const projects: Project[] = [
         resultIt: 'Un video dove il medium \u00E8 il messaggio: la continuit\u00E0 del tratto comunica la continuit\u00E0 della cura. Due minuti senza un solo stacco visivo.',
         resultEn: 'A video where the medium is the message: the continuity of the stroke communicates the continuity of care. Two minutes without a single visual break.',
         contentBlocks: [
-            { type: 'video-mp4', url: '/videos/portfolio/pmi-abbiamo-cura-di-te-spot.mp4', title: 'Abbiamo Cura di Te \u2014 spot PMI' },
+            { type: 'video-mp4', url: '/videos/portfolio/pmi-abbiamo-cura-di-te-spot.mp4', titleIt: 'Abbiamo Cura di Te \u2014 spot PMI', titleEn: 'Abbiamo Cura di Te \u2014 PMI Commercial' },
             {
                 type: 'video-loop-gallery', videos: [
                     { url: '/videos/portfolio/pmi-animazione-tratto-profilo.mp4' },
@@ -984,6 +995,7 @@ export const projects: Project[] = [
         client: 'Marco "Korben" del Bene',
         year: '2019',
         role: 'Regia, Montaggio, Color Grading, VFX',
+        roleEn: 'Direction, Editing, Color Grading, VFX',
         thumbnail: '/images/portfolio/pleiadi-videoclip-hero.webp',
         thumbnailAlt: { it: 'Videoclip Pleiadi \u2014 Marco Korben del Bene', en: 'Pleiadi music video \u2014 Marco Korben del Bene' },
         heroImage: '/images/portfolio/pleiadi-videoclip-hero.webp',
@@ -1090,6 +1102,7 @@ export const projects: Project[] = [
         client: 'Romana Film',
         year: '2023',
         role: 'Montaggio, Color Correction, Mastering DCP',
+        roleEn: 'Editing, Color Correction, DCP Mastering',
         thumbnail: '/images/portfolio/non-tutto-e-perduto/non-tutto-e-perduto-hero.webp',
         thumbnailAlt: { it: 'Non Tutto \u00C8 Perduto \u2014 film di Francesco Bellomo con Gioele Dix', en: 'Non Tutto \u00C8 Perduto \u2014 film by Francesco Bellomo with Gioele Dix' },
         heroImage: '/images/portfolio/non-tutto-e-perduto/non-tutto-e-perduto-hero.webp',
@@ -1165,6 +1178,7 @@ export const projects: Project[] = [
         client: 'Gruppo Fresia',
         year: '2019',
         role: 'Regia, VFX, Animazione 3D, Montaggio',
+        roleEn: 'Direction, VFX, 3D Animation, Editing',
         thumbnail: '/images/portfolio/granroma-fresia/granroma-facciata-frontale.webp',
         thumbnailAlt: { it: 'GRAnROMA Fresia \u2014 film presentazione centro commerciale, regia e 3D Piero Perilli', en: 'GRAnROMA Fresia \u2014 shopping center presentation film, directed and 3D by Piero Perilli' },
         heroImage: '/images/portfolio/granroma-fresia/granroma-facciata-frontale.webp',
@@ -1245,6 +1259,7 @@ export const projects: Project[] = [
         client: 'Gucci',
         year: '2012',
         role: 'Compositing, Montaggio, Color Correction',
+        roleEn: 'Compositing, Editing, Color Correction',
         thumbnail: '/images/portfolio/gucci-kids/gucci-kids-bambina-fiori.webp',
         thumbnailAlt: { it: 'Gucci Kids \u2014 spot campagna 2012, compositing e color correction', en: 'Gucci Kids \u2014 2012 campaign spot, compositing and color correction' },
         heroImage: '/images/portfolio/gucci-kids/gucci-kids-bambina-fiori.webp',
@@ -1307,6 +1322,7 @@ export const projects: Project[] = [
         client: 'Save the Children',
         year: '2013',
         role: 'Montaggio, Color Correction',
+        roleEn: 'Editing, Color Correction',
         thumbnail: '/images/portfolio/save-the-children/save-the-children-hero.webp',
         thumbnailAlt: { it: 'Save the Children \u2014 spot campagna nazionale "Non lasciarli andare"', en: 'Save the Children \u2014 national campaign spot "Don\'t let them go"' },
         heroImage: '/images/portfolio/save-the-children/save-the-children-hero.webp',
@@ -1369,6 +1385,7 @@ export const projects: Project[] = [
         client: 'Babingtons',
         year: '2018',
         role: 'Video, Motion Graphics, Montaggio, Color Correction',
+        roleEn: 'Video, Motion Graphics, Editing, Color Correction',
         thumbnail: '/images/portfolio/babingtons/babingtons-hero.webp',
         thumbnailAlt: { it: 'Babingtons 125\u00B0 anniversario \u2014 video celebrativo, motion graphics e montaggio', en: 'Babingtons 125th anniversary \u2014 celebratory video, motion graphics and editing' },
         heroImage: '/images/portfolio/babingtons/babingtons-hero.webp',
@@ -1448,6 +1465,7 @@ export const projects: Project[] = [
         client: 'Vetrya',
         year: '2015',
         role: 'Montaggio, Color Correction',
+        roleEn: 'Editing, Color Correction',
         thumbnail: '/images/portfolio/vetrya/vetrya-hero.webp',
         thumbnailAlt: { it: 'Vetrya \u2014 video corporate aziendale, montaggio e color correction', en: 'Vetrya \u2014 corporate video, editing and color correction' },
         heroImage: '/images/portfolio/vetrya/vetrya-hero.webp',

@@ -109,12 +109,22 @@ function useVideoManager() {
     return { registerIframe, registerVideo, stopOthers };
 }
 
+/* ───────── Titolo localizzato dei blocchi media ───────── */
+// titleIt / titleEn se presenti, altrimenti il campo legacy title (vale per entrambe le lingue).
+type TitledBlock = { title?: string; titleIt?: string; titleEn?: string };
+function getBlockTitle(block: ContentBlock, isIt: boolean): string | undefined {
+    if (!('title' in block) && !('titleIt' in block) && !('titleEn' in block)) return undefined;
+    const b = block as TitledBlock;
+    return (isIt ? b.titleIt : b.titleEn) ?? b.title;
+}
+
 /* ───────── Content Block Renderer ───────── */
 function BlockRenderer({ block, locale, vm, lightbox }: {
     block: ContentBlock; locale: string;
     vm: ReturnType<typeof useVideoManager>; lightbox: ReturnType<typeof useLightbox>;
 }) {
     const isIt = locale === 'it';
+    const blockTitle = getBlockTitle(block, isIt);
 
     switch (block.type) {
         case 'text':
@@ -201,10 +211,10 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
                 : `https://player.vimeo.com/video/${block.embedId}?title=0&byline=0&portrait=0`;
             return (
                 <div className="section-container">
-                    {block.title && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{block.title}</p>}
+                    {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
                         <iframe ref={vm.registerIframe} src={iframeSrc} className="absolute inset-0 w-full h-full" style={{ border: 0 }}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen title={block.title || 'Video'} />
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen title={blockTitle || 'Video'} />
                     </div>
                 </div>
             );
@@ -212,7 +222,7 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
         case 'video-mp4':
             return (
                 <div className="section-container">
-                    {block.title && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{block.title}</p>}
+                    {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
                         <video ref={vm.registerVideo} controls controlsList="nodownload" playsInline preload="metadata" poster={block.poster} className="w-full h-full"
                             onContextMenu={(e) => e.preventDefault()} onPlay={(e) => vm.stopOthers(e.currentTarget)}>
@@ -224,7 +234,7 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
         case 'video-loop-gallery':
             return (
                 <div className="section-container">
-                    {block.title && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{block.title}</p>}
+                    {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className={`grid grid-cols-1 md:grid-cols-${block.columns || 2} gap-4 md:gap-6`}>
                         {(block.videos as { url: string; title?: string }[])?.map((v: { url: string; title?: string }, vi: number) => (
                             <div key={vi} className="relative aspect-video rounded-lg overflow-hidden bg-black">
@@ -239,7 +249,7 @@ function BlockRenderer({ block, locale, vm, lightbox }: {
         case 'video-loop':
             return (
                 <div className="section-container">
-                    {block.title && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{block.title}</p>}
+                    {blockTitle && <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">{blockTitle}</p>}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
                         <video autoPlay muted loop playsInline preload="metadata" poster={block.poster} className="w-full h-full object-cover">
                             <source src={block.url} type="video/mp4" />
@@ -303,14 +313,14 @@ export default function CaseStudyView({
                     embedUrl={project.videoEmbed ? (project.videoType === 'youtube' ? `https://www.youtube.com/embed/${project.videoEmbed}` : `https://player.vimeo.com/video/${project.videoEmbed}`) : undefined} />
             )}
             {project.contentBlocks?.filter((b): b is Extract<ContentBlock, { type: 'video' }> => b.type === 'video').map((block, i) => (
-                <VideoObjectSchema key={`video-schema-${i}`} name={block.title || `${title} — Video ${i + 1}`}
+                <VideoObjectSchema key={`video-schema-${i}`} name={getBlockTitle(block, isIt) || `${title} — Video ${i + 1}`}
                     description={isIt ? project.briefingIt : project.briefingEn} thumbnailUrl={`https://pieroperilli.com${project.thumbnail}`}
                     uploadDate={project.year}
                     embedUrl={block.platform === 'youtube' ? `https://www.youtube.com/embed/${block.embedId}` : `https://player.vimeo.com/video/${block.embedId}`} />
             ))}
 
             {project.contentBlocks?.filter((b): b is Extract<ContentBlock, { type: 'video-mp4' }> => b.type === 'video-mp4' && !!b.uploadDate).map((block, i) => (
-                <VideoObjectSchema key={`video-mp4-schema-${i}`} name={block.title ? `${title} — ${block.title}` : title}
+                <VideoObjectSchema key={`video-mp4-schema-${i}`} name={getBlockTitle(block, isIt) ? `${title} — ${getBlockTitle(block, isIt)}` : title}
                     description={(isIt ? block.descriptionIt : block.descriptionEn) || (isIt ? project.briefingIt : project.briefingEn)}
                     thumbnailUrl={`https://pieroperilli.com${block.poster || project.thumbnail}`}
                     uploadDate={block.uploadDate!} duration={block.duration}
@@ -340,7 +350,7 @@ export default function CaseStudyView({
                             {title}
                         </h1>
                         <p className="text-sm text-text-secondary">
-                            <strong className="text-text-primary">{isIt ? 'Ruolo:' : 'Role:'}</strong> {project.role}
+                            <strong className="text-text-primary">{isIt ? 'Ruolo:' : 'Role:'}</strong> {isIt ? project.role : (project.roleEn ?? project.role)}
                         </p>
                     </AnimateOnScroll>
                 </div>
