@@ -101,9 +101,14 @@ function ServiceAccordion({ services }: { services: ServiceDetail[] }) {
     <div className="divide-y divide-border/40">
       {services.map((svc, i) => {
         const isOpen = openIndex === i;
+        const triggerId = `service-trigger-${i}`;
+        const panelId = `service-panel-${i}`;
         return (
           <div key={i}>
             <button
+              id={triggerId}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? -1 : i)}
               className="w-full flex items-center justify-between gap-4 py-5 md:py-6 text-left group"
             >
@@ -113,12 +118,13 @@ function ServiceAccordion({ services }: { services: ServiceDetail[] }) {
                   {svc.name}
                 </h3>
                 {svc.tag && (
-                  <span className="text-[10px] md:text-xs text-accent/60 font-semibold uppercase tracking-wider">
+                  <span className="text-[10px] md:text-xs text-accent/70 font-semibold uppercase tracking-wider">
                     {svc.tag}
                   </span>
                 )}
               </div>
               <ChevronDown
+                aria-hidden="true"
                 size={18}
                 className={`text-text-muted shrink-0 transition-transform duration-300
                            ${isOpen ? 'rotate-180 text-accent' : ''}`}
@@ -126,6 +132,14 @@ function ServiceAccordion({ services }: { services: ServiceDetail[] }) {
             </button>
 
             <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              // Pannello chiuso: fuori dal focus da tastiera (i link nella descrizione
+              // non sono visibili). React 18 rende `inert` solo come stringa vuota,
+              // mentre @types/react lo tipizza boolean: da qui il cast.
+              {...(!isOpen ? ({ inert: '' } as unknown as { inert: boolean }) : {})}
               className={`grid transition-all duration-500 ease-in-out
                          ${isOpen ? 'grid-rows-[1fr] opacity-100 pb-6 md:pb-8' : 'grid-rows-[0fr] opacity-0'}`}
             >
@@ -344,11 +358,13 @@ export default function ServicePageTemplate({
 
             <dl className="border-t border-border/40">
               {method.items.map((m, i) => (
-                <AnimateOnScroll key={i} delay={i * 60}>
-                  <div className="py-5 md:py-6 border-b border-border/40 md:grid md:grid-cols-[15rem_1fr] md:gap-8">
-                    <dt className="text-sm md:text-base font-bold text-text-primary">{m.label}</dt>
-                    <dd className="mt-2 md:mt-0 text-xs md:text-sm text-text-secondary leading-relaxed">{m.text}</dd>
-                  </div>
+                <AnimateOnScroll
+                  key={i}
+                  delay={i * 60}
+                  className="py-5 md:py-6 border-b border-border/40 md:grid md:grid-cols-[15rem_1fr] md:gap-8"
+                >
+                  <dt className="text-sm md:text-base font-bold text-text-primary">{m.label}</dt>
+                  <dd className="mt-2 md:mt-0 text-xs md:text-sm text-text-secondary leading-relaxed">{m.text}</dd>
                 </AnimateOnScroll>
               ))}
             </dl>

@@ -37,7 +37,7 @@ export default function SocialProofSection() {
             {[...clients, ...clients].map((client, i) => (
               <span
                 key={`${client}-${i}`}
-                className="text-xs md:text-sm lg:text-base font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-text-muted/30
+                className="text-xs md:text-sm lg:text-base font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-[#7C7C7C]
                            cursor-default select-none whitespace-nowrap px-5 md:px-8 lg:px-10"
               >
                 {client}

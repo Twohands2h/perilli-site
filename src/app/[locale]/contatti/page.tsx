@@ -83,10 +83,13 @@ export default function ContattiPage() {
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 md:mt-8 space-y-4 md:space-y-5">
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
+                  <label htmlFor="contact-name" className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
                     {t('nameLabel')}
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
                     type="text"
                     required
                     value={formData.name}
@@ -95,10 +98,13 @@ export default function ContattiPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
+                  <label htmlFor="contact-email" className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
                     {t('emailLabel')}
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={formData.email}
@@ -107,10 +113,12 @@ export default function ContattiPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
+                  <label htmlFor="contact-project-type" className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
                     {isIt ? 'Tipo di progetto' : 'Project type'}
                   </label>
                   <select
+                    id="contact-project-type"
+                    name="projectType"
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                     className="w-full bg-surface border border-border rounded px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-accent transition-colors appearance-none"
@@ -123,10 +131,12 @@ export default function ContattiPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
+                  <label htmlFor="contact-message" className="block text-xs font-medium uppercase tracking-wider text-text-secondary mb-2">
                     {t('messageLabel')}
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     rows={5}
                     required
                     value={formData.message}
@@ -175,9 +185,9 @@ export default function ContattiPage() {
           {/* Right — Contact options */}
           <div className="space-y-6 md:space-y-8 lg:pt-16">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
                 {t('orCall')}
-              </h3>
+              </h2>
               <div className="space-y-3 md:space-y-4">
                 <a
                   href="https://calendly.com/pieroperilli-info/30min"

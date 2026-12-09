@@ -45,7 +45,10 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav
+          aria-label={locale === 'it' ? 'Navigazione principale' : 'Main navigation'}
+          className="hidden lg:flex items-center gap-1"
+        >
           {navItems.map((item) => {
             const href = item.href[locale as 'it' | 'en'];
             const isActive = pathname === href || pathname.startsWith(href + '/');
@@ -87,7 +90,9 @@ export default function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 text-text-secondary hover:text-text-primary transition-colors"
-            aria-label="Toggle menu"
+            aria-label={locale === 'it' ? 'Apri/chiudi menu' : 'Open/close menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -96,7 +101,11 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <nav className="lg:hidden fixed inset-0 top-16 bg-background z-40 overflow-y-auto">
+        <nav
+          id="mobile-navigation"
+          aria-label={locale === 'it' ? 'Navigazione mobile' : 'Mobile navigation'}
+          className="lg:hidden fixed inset-0 top-16 bg-background z-40 overflow-y-auto"
+        >
           <div className="section-container py-8 flex flex-col gap-1">
             {navItems.map((item) => {
               const href = item.href[locale as 'it' | 'en'];

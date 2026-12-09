@@ -16,7 +16,7 @@ const config: Config = {
         'border-light': '#3A3A3A',
         'text-primary': '#E4E4E4',
         'text-secondary': '#A0A0A0',
-        'text-muted': '#666666',
+        'text-muted': '#858585',
         accent: '#F5AA44',
         'accent-hover': '#FFBE5E',
         'accent-muted': 'rgba(245, 170, 68, 0.15)',

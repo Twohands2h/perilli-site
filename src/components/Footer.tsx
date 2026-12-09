@@ -48,9 +48,9 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
               {t('navigation')}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -67,9 +67,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
               {t('services')}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
@@ -86,9 +86,9 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary mb-4">
               {t('contacts')}
-            </h4>
+            </h2>
             <ul className="space-y-3">
               <li>
                 <a
@@ -132,7 +132,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/piero-perilli-26b26658/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium uppercase tracking-wider text-text-muted/50 transition-colors duration-300 hover:text-text-secondary"
+                className="text-xs font-medium uppercase tracking-wider text-text-muted transition-colors duration-300 hover:text-text-secondary"
                 title="LinkedIn"
               >
                 LinkedIn
@@ -142,7 +142,7 @@ export default function Footer() {
                 href="https://www.instagram.com/pieroperilli/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium uppercase tracking-wider text-text-muted/50 transition-colors duration-300 hover:text-text-secondary"
+                className="text-xs font-medium uppercase tracking-wider text-text-muted transition-colors duration-300 hover:text-text-secondary"
                 title="Instagram"
               >
                 Instagram
@@ -152,7 +152,7 @@ export default function Footer() {
                 href="https://www.behance.net/pieroperilli"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium uppercase tracking-wider text-text-muted/50 transition-colors duration-300 hover:text-text-secondary"
+                className="text-xs font-medium uppercase tracking-wider text-text-muted transition-colors duration-300 hover:text-text-secondary"
                 title="Behance"
               >
                 Behance
