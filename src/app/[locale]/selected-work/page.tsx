@@ -11,7 +11,7 @@ import WatchModal from '@/components/film/WatchModal'
 import { asp, aspEn } from '@/data/artSitePark'
 import { getReview } from '@/data/reviews'
 import { getSWCopy, swHref, swRobots } from '@/data/selectedWork'
-import { stanza247Media } from '@/data/stanza247'
+import { getStanza247Film, stanza247Media } from '@/data/stanza247'
 
 /**
  * /selected-work — pagina madre del mini-sito Selected Work (candidature, es. Magnific Creative Hub).
@@ -26,7 +26,7 @@ const REWAKE_URL = 'https://rewake.studio?utm_source=pieroperilli.com&utm_medium
 const OG = '/images/selected-work/selected-work-og.jpg'
 
 const MEDIA = {
-  stanza: { poster: stanza247Media.hero, film: stanza247Media.film.src, filmPoster: stanza247Media.trailer.poster },
+  stanza: { poster: stanza247Media.hero, filmPoster: stanza247Media.trailer.poster },
   asp: {
     film: getReview('art-site-park-phd8du')?.versions[0]?.stream ?? '',
     poster: '/images/portfolio/art-site-park/art-site-park-involucro-dopo.webp',
@@ -243,7 +243,7 @@ export default function SelectedWorkPage({ params: { locale } }: Props) {
       <p className="mt-20 text-xs leading-relaxed text-text-muted">{t.foot}</p>
 
       {/* Player a schermo intero, uno per lavoro */}
-      <WatchModal id="stanza" film="stanza-247" title={stanza.title} src={MEDIA.stanza.film} poster={MEDIA.stanza.filmPoster} label={en ? 'Film' : 'Il film'} versionNote={en ? 'Italian version' : ''} videoLabel={`${stanza.title} — film`} closeLabel={t.nav.close} aspect={2.39} />
+      <WatchModal id="stanza" film="stanza-247" title={stanza.title} src={getStanza247Film(locale).src} poster={MEDIA.stanza.filmPoster} label={en ? 'Film' : 'Il film'} videoLabel={`${stanza.title} — film`} closeLabel={t.nav.close} aspect={2.39} />
       <WatchModal id="asp" film="art-site-park" title="ART SITE PARK" src={MEDIA.asp.film} poster={MEDIA.asp.poster} label={en ? 'Film' : 'Il film'} videoLabel={`${park.title} — film`} closeLabel={t.nav.close} aspect={16 / 9} />
       <WatchModal id="amaro" film="amaro-del-capo" title={amaro.title} src={MEDIA.amaro.film} poster={MEDIA.amaro.poster} label={en ? 'Commercial' : 'Lo spot'} videoLabel={`${amaro.title} — spot`} closeLabel={t.nav.close} aspect={16 / 9} />
     </div>

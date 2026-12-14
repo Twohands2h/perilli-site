@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { unstable_setRequestLocale } from 'next-intl/server'
-import { Download, Mail, Play } from 'lucide-react'
+import { Download, Play } from 'lucide-react'
 
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import TrackedLink from '@/components/TrackedLink'
@@ -10,7 +10,7 @@ import WatchButton from '@/components/film/WatchButton'
 import WatchModal from '@/components/film/WatchModal'
 import StillsGallery from '@/components/film/StillsGallery'
 import { filmSerif } from '@/components/film/fonts'
-import { getStanza247Copy, stanza247Media as media, stanza247Selections as selections } from '@/data/stanza247'
+import { getStanza247Copy, getStanza247Film, stanza247Media as media, stanza247Selections as selections } from '@/data/stanza247'
 import { getPageAlternates, getPageOgUrl } from '@/lib/seo'
 
 /**
@@ -24,7 +24,6 @@ import { getPageAlternates, getPageOgUrl } from '@/lib/seo'
 const BASE_URL = 'https://pieroperilli.com'
 const PATH = '/stanza-247'
 const FILM = 'stanza-247'
-const CONTACT_EMAIL = 'info@pieroperilli.com'
 const REWAKE_URL = 'https://rewake.studio?utm_source=pieroperilli.com&utm_medium=referral&utm_campaign=stanza-247'
 
 const BG = 'bg-[#06070a]'
@@ -82,7 +81,7 @@ export default function Stanza247Page({ params: { locale } }: Props) {
   const t = getStanza247Copy(locale)
   const pageUrl = getPageOgUrl(PATH, locale)
   const specs = t.specs.items.filter((s) => s.value)
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.press.screenerSubject)}&body=${encodeURIComponent(t.press.screenerBody)}`
+  const film = getStanza247Film(locale)
 
   const abs = (url: string) => (url.startsWith('http') ? url : `${BASE_URL}${url}`)
   const jsonLd = {
@@ -179,23 +178,6 @@ export default function Stanza247Page({ params: { locale } }: Props) {
               Piero Perilli
             </p>
           </div>
-          <div
-            className="s247-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-12"
-            style={{ animationDelay: '1.9s' }}
-          >
-            <a
-              href="#trailer"
-              className="inline-flex min-h-[44px] items-center gap-2.5 border border-[#efe3cf]/35 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#efe3cf] transition-colors duration-300 hover:border-accent hover:text-accent"
-            >
-              {t.hero.trailerCta}
-            </a>
-            <a
-              href="#festival"
-              className="inline-flex min-h-[44px] items-center px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/55 transition-colors duration-300 hover:text-accent"
-            >
-              {t.hero.festivalCta}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -213,8 +195,9 @@ export default function Stanza247Page({ params: { locale } }: Props) {
               duration={media.trailer.duration}
               film={FILM}
             />
-            {/* Film completo: si apre a schermo intero (WatchModal), nessun secondo player nella pagina */}
-            <div id="film" className="mt-8 flex justify-center scroll-mt-24 md:mt-10">
+            {/* Film completo: si apre a schermo intero (WatchModal), nessun secondo player nella pagina.
+                Accanto, il download della versione nella lingua della pagina (Google Drive). */}
+            <div id="film" className="mt-8 flex flex-col items-center justify-center gap-3 scroll-mt-24 sm:flex-row sm:gap-4 md:mt-10">
               <WatchButton
                 className="inline-flex min-h-[48px] items-center gap-3 border border-[#efe3cf]/35 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#efe3cf] transition-colors duration-300 hover:border-accent hover:text-accent"
                 ariaLabel={`${t.film.play} (${media.film.duration})`}
@@ -223,6 +206,19 @@ export default function Stanza247Page({ params: { locale } }: Props) {
                 {t.film.play}
                 <span className="font-mono text-[10px] tracking-normal text-[#efe3cf]/55">{media.film.duration}</span>
               </WatchButton>
+              {film.download ? (
+                <TrackedLink
+                  href={film.download}
+                  eventName="film_download"
+                  eventParams={{ film: FILM, language: locale }}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-[48px] items-center gap-3 border border-[#efe3cf]/35 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#efe3cf] transition-colors duration-300 hover:border-accent hover:text-accent"
+                >
+                  <Download size={14} />
+                  {t.film.download}
+                </TrackedLink>
+              ) : null}
             </div>
           </AnimateOnScroll>
         </div>
@@ -370,7 +366,7 @@ export default function Stanza247Page({ params: { locale } }: Props) {
         </section>
       ) : null}
 
-      {/* ── 9 · Locandina, scheda tecnica, festival e stampa ─────── */}
+      {/* ── 9 · Locandina e scheda tecnica ─────────────────────────── */}
       <section id="festival" className="scroll-mt-24 pb-24 pt-20 md:pb-32 md:pt-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12 md:gap-16 md:px-8">
           <div className="md:col-span-5 lg:col-span-4">
@@ -426,32 +422,6 @@ export default function Stanza247Page({ params: { locale } }: Props) {
               </dl>
             </AnimateOnScroll>
 
-            <AnimateOnScroll delay={150}>
-              <div className="mt-14 border border-accent/25 bg-white/[0.02] p-6 md:p-10">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">{t.press.label}</p>
-                <h2 className={`mt-4 ${SERIF} font-medium ${CREAM}`} style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', lineHeight: 1.2 }}>
-                  {t.press.title}
-                </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary">{t.press.body}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <TrackedLink
-                    href={mailto}
-                    eventName="film_screener_request"
-                    eventParams={{ film: FILM }}
-                    className="btn-primary justify-center"
-                  >
-                    <Mail size={16} />
-                    {t.press.screenerCta}
-                  </TrackedLink>
-                  <span className="text-sm text-text-muted sm:ml-3">
-                    {t.press.contactLabel}:{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-text-secondary transition-colors hover:text-accent">
-                      {CONTACT_EMAIL}
-                    </a>
-                  </span>
-                </div>
-              </div>
-            </AnimateOnScroll>
           </div>
         </div>
       </section>
@@ -459,7 +429,7 @@ export default function Stanza247Page({ params: { locale } }: Props) {
       <WatchModal
         film={FILM}
         title="Stanza 247"
-        src={media.film.src}
+        src={film.src}
         poster={media.film.poster}
         label={t.film.label}
         versionNote={t.film.versionNote}

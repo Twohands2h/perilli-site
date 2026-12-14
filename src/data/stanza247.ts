@@ -19,10 +19,20 @@ export const stanza247Media = {
     duration: '0:41',
     uploadDate: '2026-11-18', // serve ai dati strutturati del video
   },
-  /** Film completo (solo versione italiana) su Vercel Blob. Pubblico, su scelta di Piero (24/11/2026).
-   *  H.264 2048×858 · 24 fps · ~5 Mbps · faststart, ricodificato da Stanza247_film_ita.mp4. */
+  /** Film completo, una versione per lingua: le pagine IT mostrano/scaricano la versione italiana,
+   *  le pagine EN quella inglese. Pubblico, su scelta di Piero (24/11/2026, download dal 14/12/2026).
+   *  src = streaming su Vercel Blob (H.264 2048×858 · 24 fps · ~8,4 Mbps · faststart, export di Piero 14/12/2026).
+   *  download = file in alta qualità su Google Drive (link "chiunque abbia il link").
+   *  Download vuoto = pulsante "Scarica il film" nascosto. */
   film: {
-    src: `${MEDIA_BASE}/stanza-247-film-ita.mp4`,
+    src: {
+      it: `${MEDIA_BASE}/stanza-247-film-it.mp4`, // ⚠️ incolla qui l'URL esatto restituito da Blob
+      en: `${MEDIA_BASE}/stanza-247-film-en.mp4`, // ⚠️ incolla qui l'URL esatto restituito da Blob
+    },
+    download: {
+      it: 'https://drive.google.com/file/d/1ljKf53Nz-NJKB6JqoQt9D462QMGBMkjo/view?usp=sharing', // ProRes 422 HQ 2K Scope IT · 10,6 GB
+      en: 'https://drive.google.com/file/d/1VawfirOZBS_aoHk3R4OKjgd62MoeM9qL/view?usp=sharing', // ProRes 422 HQ 2K Scope EN · 10,6 GB
+    },
     poster: `${IMG}/stanza-247-still-05.webp`,
     duration: '7\'39"',
   },
@@ -47,6 +57,12 @@ export const stanza247Media = {
   ],
 }
 
+/** Versione del film per la lingua della pagina: streaming e link di download. */
+export const getStanza247Film = (locale: string) => {
+  const lang = locale === 'en' ? 'en' : 'it'
+  return { src: stanza247Media.film.src[lang], download: stanza247Media.film.download[lang] }
+}
+
 /** Selezioni e premi. Vuoto = sezione nascosta. Il più recente in testa. */
 export type Selection = { festival: string; detail: string; year: string }
 export const stanza247Selections: Selection[] = [
@@ -61,10 +77,8 @@ export type Stanza247Copy = {
   hero: {
     tagline: string
     creditLabel: string
-    trailerCta: string
-    festivalCta: string
   }
-  film: { label: string; play: string; versionNote: string; videoLabel: string }
+  film: { label: string; play: string; download: string; versionNote: string; videoLabel: string }
   trailer: { label: string; play: string; comingSoon: string; videoLabel: string }
   logline: string
   synopsis: { label: string; paragraphs: string[] }
@@ -79,14 +93,7 @@ export type Stanza247Copy = {
   specs: { label: string; items: Spec[] }
   selections: { label: string }
   press: {
-    label: string
-    title: string
-    body: string
-    screenerCta: string
-    screenerSubject: string
-    screenerBody: string
     posterCta: string
-    contactLabel: string
     posterAlt: string
   }
 }
@@ -101,12 +108,11 @@ const it: Stanza247Copy = {
   hero: {
     tagline: 'La minaccia è più vicina di quanto lui pensi.',
     creditLabel: 'Scritto e diretto da',
-    trailerCta: 'Guarda il trailer',
-    festivalCta: 'Festival e stampa',
   },
   film: {
     label: 'Il film',
     play: 'Guarda il film',
+    download: 'Scarica il film',
     versionNote: '',
     videoLabel: 'Stanza 247 — film completo',
   },
@@ -203,14 +209,7 @@ const it: Stanza247Copy = {
   },
   selections: { label: 'Selezioni' },
   press: {
-    label: 'Festival e stampa',
-    title: 'Per festival, programmatori e stampa',
-    body: 'Per uno screener in alta qualità, materiali stampa o informazioni sulla lavorazione, scrivimi.',
-    screenerCta: 'Richiedi lo screener',
-    screenerSubject: 'Stanza 247 — richiesta screener',
-    screenerBody: 'Buongiorno,\n\nvorrei visionare Stanza 247.\n\nFestival / testata:\nNome e ruolo:\n\nGrazie.',
     posterCta: 'Scarica la locandina',
-    contactLabel: 'Contatti',
     posterAlt: 'Locandina di Stanza 247: l’uomo seduto sul letto della stanza del motel, sotto il titolo l’insegna MOTEL di notte',
   },
 }
@@ -225,13 +224,12 @@ const en: Stanza247Copy = {
   hero: {
     tagline: 'The threat is closer than he thinks.',
     creditLabel: 'Written and directed by',
-    trailerCta: 'Watch the trailer',
-    festivalCta: 'Festivals & press',
   },
   film: {
     label: 'The film',
     play: 'Watch the film',
-    versionNote: 'Italian version',
+    download: 'Download the film',
+    versionNote: '',
     videoLabel: 'Stanza 247 — full film',
   },
   trailer: {
@@ -327,14 +325,7 @@ const en: Stanza247Copy = {
   },
   selections: { label: 'Selections' },
   press: {
-    label: 'Festivals & press',
-    title: 'For festivals, programmers and press',
-    body: 'For a high-quality screener, press materials or anything about how it was made, get in touch.',
-    screenerCta: 'Request a screener',
-    screenerSubject: 'Stanza 247 — screener request',
-    screenerBody: 'Hello,\n\nI would like to view Stanza 247.\n\nFestival / outlet:\nName and role:\n\nThank you.',
     posterCta: 'Download the poster',
-    contactLabel: 'Contact',
     posterAlt: 'Stanza 247 poster: the man sitting on the bed of the motel room; below the title, the MOTEL sign at night',
   },
 }

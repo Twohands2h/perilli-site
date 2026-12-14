@@ -10,7 +10,7 @@ import WatchButton from '@/components/film/WatchButton'
 import WatchModal from '@/components/film/WatchModal'
 import { SWBack, SWStrip } from '@/components/selected-work/SWNav'
 import { getSWCopy, swHref, swRobots } from '@/data/selectedWork'
-import { getStanza247Copy, stanza247Media as media } from '@/data/stanza247'
+import { getStanza247Copy, getStanza247Film, stanza247Media as media } from '@/data/stanza247'
 
 /**
  * /selected-work/stanza-247 — Stanza 247 nel mini-sito Selected Work.
@@ -49,6 +49,7 @@ export default function SWStanzaPage({ params: { locale } }: Props) {
   const work = t.works[0]
   const filmPage = en ? '/en/stanza-247' : '/stanza-247'
   const specs = f.specs.items.filter((s) => s.value)
+  const film = getStanza247Film(locale)
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-section-sm pt-20 md:px-8 md:pb-section md:pt-28">
@@ -86,7 +87,6 @@ export default function SWStanzaPage({ params: { locale } }: Props) {
           {t.nav.trailer}
           <span className="font-mono tracking-normal text-text-muted">{media.trailer.duration}</span>
         </WatchButton>
-        {en ? <span className="text-xs text-text-muted">Italian version</span> : null}
       </div>
 
       {/* Logline + sinossi */}
@@ -179,7 +179,7 @@ export default function SWStanzaPage({ params: { locale } }: Props) {
 
       <SWStrip locale={locale} current="stanza-247" />
 
-      <WatchModal film="stanza-247" title="Stanza 247" src={media.film.src} poster={media.trailer.poster} label={f.film.label} versionNote={en ? 'Italian version' : ''} videoLabel={f.film.videoLabel} closeLabel={t.nav.close} />
+      <WatchModal film="stanza-247" title="Stanza 247" src={film.src} poster={media.trailer.poster} label={f.film.label} videoLabel={f.film.videoLabel} closeLabel={t.nav.close} />
       <WatchModal id="trailer" film="stanza-247-trailer" title="Stanza 247" src={media.trailer.src} poster={media.trailer.poster} label={t.nav.trailer} videoLabel={f.trailer.videoLabel} closeLabel={t.nav.close} />
     </div>
   )
